@@ -1,0 +1,3410 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ABM Siswa WB2" />
+  <title>SMKS Wira Buana 2 — Asesmen Bakat & Minat Siswa (Acuan BP3)</title>
+  <link id="pwa-manifest-link" rel="manifest" href="" />
+  <link id="apple-touch-icon-link" rel="apple-touch-icon" href="" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --primary: #0369a1;
+      --primary-dark: #0c4a6e;
+      --primary-light: #e0f2fe;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --success: #15803d;
+      --success-light: #dcfce7;
+      --danger: #b91c1c;
+      --danger-light: #fee2e2;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.12);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Header Resmi Ringan */
+    .app-header {
+      background: linear-gradient(135deg, #0f172a 0%, #0c4a6e 100%);
+      color: #ffffff;
+      padding: calc(10px + var(--safe-top)) 16px 12px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.18);
+    }
+
+    .header-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: #bae6fd;
+      margin: 1px 0 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn-header-install {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 10px;
+      padding: 0 12px;
+      min-height: 44px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-header-install:active {
+      transform: scale(0.98);
+    }
+
+    /* Stepper 3 Tahap Siswa */
+    .stepper-wrap {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+    }
+
+    .stepper {
+      max-width: 860px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text-subtle);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .step-item.active {
+      background: var(--primary-light);
+      border-color: #7dd3fc;
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .step-item.done {
+      background: var(--success-light);
+      border-color: #86efac;
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-item.active .step-num {
+      background: var(--primary);
+    }
+
+    .step-item.done .step-num {
+      background: var(--success);
+    }
+
+    .step-label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Kontainer Utama */
+    .main-container {
+      flex: 1;
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 16px 16px calc(28px + var(--safe-bottom));
+    }
+
+    .main-container.exam-active {
+      padding-bottom: calc(96px + var(--safe-bottom));
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .card-body {
+      padding: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .card-body {
+        padding: 26px;
+      }
+    }
+
+    /* Form Identitas Siswa */
+    .hero-banner {
+      background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 100%);
+      color: #ffffff;
+      padding: 20px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(251, 191, 36, 0.2);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .hero-desc {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: #e0f2fe;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .form-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .span-2 {
+        grid-column: span 2;
+      }
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .req {
+      color: var(--danger);
+    }
+
+    /* Input 16px Anti-Zoom Safari iOS */
+    .form-input, .form-select {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      font-size: 16px;
+      font-family: inherit;
+      color: var(--text);
+      background: #ffffff;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .form-input:focus, .form-select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(3, 105, 161, 0.16);
+    }
+
+    .field-hint {
+      font-size: 11.5px;
+      color: var(--text-subtle);
+      margin-top: 4px;
+    }
+
+    .field-error {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--danger);
+      margin-top: 4px;
+    }
+
+    /* Info Jurusan Terpilih */
+    .jurusan-preview {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: var(--radius-md);
+      padding: 14px;
+      font-size: 13px;
+      color: #0c4a6e;
+    }
+
+    .jurusan-preview strong {
+      display: block;
+      font-size: 13.5px;
+      margin-bottom: 3px;
+    }
+
+    /* Pilihan Mode Tes */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .mode-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .mode-card {
+      text-align: left;
+      padding: 14px;
+      min-height: 48px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border);
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .mode-card.selected {
+      border-color: var(--primary);
+      background: #f0f9ff;
+    }
+
+    .mode-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .mode-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .mode-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .mode-card:not(.selected) .mode-tag {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .mode-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Ringkasan Aturan Ujian */
+    .rules-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .rules-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0 0 8px;
+    }
+
+    .rules-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      display: grid;
+      gap: 5px;
+    }
+
+    /* Tombol Utama (>=48px Target Sentuh) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.15s, transform 0.1s;
+      text-decoration: none;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(3, 105, 161, 0.28);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(21, 128, 61, 0.25);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--text);
+      border: 1.5px solid var(--border-strong);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-soft);
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* =========================================================
+       TAHAP 2: RUANG UJIAN SISWA
+       ========================================================= */
+    .exam-topbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .student-chip {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      padding: 4px 10px;
+      border-radius: 8px;
+      display: inline-block;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .exam-stats {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .stat-pill.timer {
+      color: #fde047;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn-drawer-toggle {
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Progress Bar Tipis */
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #0284c7, #16a34a);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dim-badge {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      padding: 5px 11px;
+      border-radius: 8px;
+    }
+
+    .dim-badge.interest {
+      color: #92400e;
+      background: var(--accent-light);
+    }
+
+    .q-counter {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-subtle);
+    }
+
+    .visual-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: auto;
+    }
+
+    .question-prompt {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .question-prompt code {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: #0c4a6e;
+    }
+
+    /* Opsi Jawaban Tanpa Bocoran Benar/Salah */
+    .options-stack {
+      display: grid;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: border-color 0.12s, background-color 0.12s;
+    }
+
+    .option-btn:hover {
+      border-color: #7dd3fc;
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: #f0f9ff;
+    }
+
+    .option-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .option-btn.selected .option-letter {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .option-text {
+      font-size: 14.5px;
+      font-weight: 500;
+      line-height: 1.45;
+      padding-top: 3px;
+      flex: 1;
+    }
+
+    .option-btn.selected .option-text {
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    /* Navigasi Bawah Sticky Ramah Jempol */
+    .exam-bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 35;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px calc(10px + var(--safe-bottom));
+      box-shadow: 0 -2px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    .exam-bottom-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .nav-indicator {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Modal / Drawer Daftar Soal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.6);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 16px;
+      }
+    }
+
+    .modal-panel {
+      background: #ffffff;
+      width: 100%;
+      max-width: 540px;
+      max-height: 85dvh;
+      border-radius: 20px 20px 0 0;
+      padding: 20px 20px calc(20px + var(--safe-bottom));
+      overflow-y: auto;
+      box-shadow: var(--shadow-md);
+    }
+
+    @media (min-width: 640px) {
+      .modal-panel {
+        border-radius: 20px;
+        padding: 24px;
+      }
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .btn-close {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .num-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 480px) {
+      .num-grid {
+        grid-template-columns: repeat(8, 1fr);
+      }
+    }
+
+    .num-btn {
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: #f8fafc;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .num-btn.answered {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .num-btn.current {
+      border: 2.5px solid #0f172a;
+      box-shadow: 0 0 0 2px #bae6fd;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 5px;
+    }
+
+    /* =========================================================
+       TAHAP 3: KARTU HASIL & LAPORAN BP3 SISWA
+       ========================================================= */
+    .report-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .report-actions .btn {
+      flex: 1 1 180px;
+    }
+
+    .report-sheet {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (min-width: 640px) {
+      .report-sheet {
+        padding: 30px 32px;
+      }
+    }
+
+    .rep-kop {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 2.5px solid #0c4a6e;
+    }
+
+    .rep-kop-agency {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #0369a1;
+      margin: 0 0 2px;
+    }
+
+    .rep-kop-title {
+      font-size: 17px;
+      font-weight: 900;
+      color: #0f172a;
+      margin: 0;
+      line-height: 1.25;
+    }
+
+    .rep-kop-school {
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+      margin: 3px 0 0;
+    }
+
+    .rep-emblem {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0c4a6e, #0f172a);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      flex-shrink: 0;
+    }
+
+    .rep-identity {
+      margin-top: 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .rep-identity {
+        grid-template-columns: 2fr 1fr;
+        align-items: center;
+      }
+    }
+
+    .rep-student-name {
+      font-size: 18px;
+      font-weight: 900;
+      color: #0f172a;
+      margin: 0 0 4px;
+      text-transform: uppercase;
+    }
+
+    .rep-meta-line {
+      font-size: 12.5px;
+      color: #334155;
+      margin: 0;
+    }
+
+    .rep-date-box {
+      font-size: 12px;
+      color: #475569;
+    }
+
+    @media (min-width: 640px) {
+      .rep-date-box {
+        text-align: right;
+      }
+    }
+
+    .sec-heading {
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #0c4a6e;
+      margin: 18px 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .top3-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .top3-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .top3-card {
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .top3-card.rank-1 { background: linear-gradient(135deg, #0c4a6e, #0369a1); }
+    .top3-card.rank-2 { background: linear-gradient(135deg, #1e3a8a, #1d4ed8); }
+    .top3-card.rank-3 { background: linear-gradient(135deg, #334155, #0f172a); }
+
+    .rank-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #fbbf24;
+      color: #0f172a;
+      font-size: 12px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .top3-card.rank-2 .rank-num { background: #e2e8f0; }
+    .top3-card.rank-3 .rank-num { background: #f59e0b; color: #ffffff; }
+
+    .top3-score {
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .dim-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .dim-card {
+      border: 1px solid #e2e8f0;
+      border-left-width: 4px;
+      border-radius: 10px;
+      padding: 11px 14px;
+      background: #ffffff;
+    }
+
+    .dim-card.baik { border-left-color: #16a34a; }
+    .dim-card.sedang { border-left-color: #0284c7; }
+    .dim-card.kurang { border-left-color: #dc2626; }
+
+    .dim-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .dim-card-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0;
+    }
+
+    .cat-pill {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+
+    .cat-pill.baik { background: #dcfce7; color: #166534; }
+    .cat-pill.sedang { background: #e0f2fe; color: #075985; }
+    .cat-pill.kurang { background: #fee2e2; color: #991b1b; }
+
+    .score-pill {
+      font-size: 12.5px;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 6px;
+      color: #ffffff;
+    }
+
+    .score-pill.baik { background: #16a34a; }
+    .score-pill.sedang { background: #0284c7; }
+    .score-pill.kurang { background: #dc2626; }
+
+    .dim-narrative {
+      font-size: 12px;
+      color: #334155;
+      line-height: 1.5;
+      text-align: justify;
+      margin: 0;
+    }
+
+    /* Pemetaan 4 Jurusan */
+    .jurusan-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .jurusan-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .jur-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #ffffff;
+    }
+
+    .jur-item.chosen {
+      border-color: #0284c7;
+      background: #f0f9ff;
+    }
+
+    .jur-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .bar-bg {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 5px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: #64748b;
+    }
+
+    .bar-fill.top1 { background: #16a34a; }
+    .bar-fill.top2 { background: #0284c7; }
+
+    .jur-sub {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #475569;
+    }
+
+    .recommendation-note {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 12px;
+      color: #0f172a;
+      line-height: 1.55;
+      text-align: justify;
+    }
+
+    .rep-footer {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid #cbd5e1;
+      font-size: 11px;
+      color: #475569;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: calc(82px + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-md);
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    /* Cetak PDF A4 Rapi 1-2 Halaman */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .main-container {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .report-sheet {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      .top3-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+      }
+
+      .jurusan-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+      }
+
+      .dim-card, .top3-card, .jur-item, .recommendation-note, .rep-identity {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .dim-narrative {
+        font-size: 10.5px;
+        line-height: 1.4;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER RESMI RINGAN -->
+  <header class="app-header no-print">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 14l9-5-9-5-9 5 9 5z"/>
+            <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+          </svg>
+        </div>
+        <div style="min-width:0;">
+          <h1 class="brand-title">SMKS WIRA BUANA 2</h1>
+          <p class="brand-sub">Asesmen Bakat &amp; Minat Siswa (Acuan BP3 Kemendikdasmen)</p>
+        </div>
+      </div>
+      <button type="button" id="btn-open-install" class="btn-header-install" aria-label="Cara pasang aplikasi di HP">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+          <line x1="12" y1="18" x2="12.01" y2="18"></line>
+        </svg>
+        <span>Pasang di HP</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- INDIKATOR 3 TAHAP SISWA -->
+  <div class="stepper-wrap no-print">
+    <div class="stepper" role="navigation" aria-label="Tahapan Asesmen">
+      <div id="step-1-pill" class="step-item active">
+        <span class="step-num">1</span>
+        <span class="step-label">Identitas Siswa</span>
+      </div>
+      <div id="step-2-pill" class="step-item">
+        <span class="step-num">2</span>
+        <span class="step-label">Kerjakan Tes</span>
+      </div>
+      <div id="step-3-pill" class="step-item">
+        <span class="step-num">3</span>
+        <span class="step-label">Hasil Pemetaan</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- KONTEN UTAMA -->
+  <main id="main-container" class="main-container">
+
+    <!-- =========================================================
+         TAHAP 1: HALAMAN IDENTITAS & PILIHAN JURUSAN SISWA
+         ========================================================= -->
+    <section id="stage-1" aria-labelledby="stage-1-title">
+      <div class="card">
+        <div class="hero-banner">
+          <span class="hero-badge">INSTRUMEN ASESMEN MANDIRI SISWA</span>
+          <h2 id="stage-1-title" class="hero-title">Asesmen Bakat &amp; Minat Kejuruan</h2>
+          <p class="hero-desc">
+            Isi identitas diri dan pilih jurusan Anda (<strong>RPL, TKJ, TKR, atau TSM</strong>) agar butir soal bakat dan minat selaras dengan kompetensi keahlian Anda.
+          </p>
+        </div>
+
+        <form id="student-form" class="card-body" novalidate>
+          <div class="form-grid">
+            <div class="span-2">
+              <label for="inp-nama" class="field-label">Nama Lengkap Siswa <span class="req">*</span></label>
+              <input type="text" id="inp-nama" class="form-input" placeholder="Contoh: YOGI DWI SOBRIANSYAH" autocomplete="name" required />
+              <div id="err-nama" class="field-error hidden">Nama lengkap siswa wajib diisi.</div>
+            </div>
+
+            <div>
+              <label for="inp-nisn" class="field-label">NISN (10 Digit) <span class="req">*</span></label>
+              <input type="text" id="inp-nisn" class="form-input" inputmode="numeric" maxlength="10" placeholder="Contoh: 0097137846" required />
+              <div id="err-nisn" class="field-error hidden">NISN wajib diisi tepat 10 digit angka.</div>
+            </div>
+
+            <div>
+              <label for="inp-kelas" class="field-label">Kelas <span class="req">*</span></label>
+              <input type="text" id="inp-kelas" class="form-input" placeholder="Contoh: 10 RPL 1 atau 11 TKR 2" required />
+              <div id="err-kelas" class="field-error hidden">Kelas wajib diisi (contoh: 10 RPL 1).</div>
+            </div>
+
+            <div class="span-2">
+              <label for="inp-jurusan" class="field-label">Pilihan Jurusan / Kompetensi Keahlian <span class="req">*</span></label>
+              <select id="inp-jurusan" class="form-select">
+                <option value="RPL">RPL — Rekayasa Perangkat Lunak</option>
+                <option value="TKJ">TKJ — Teknik Komputer &amp; Jaringan</option>
+                <option value="TKR">TKR — Teknik Kendaraan Ringan</option>
+                <option value="TSM">TSM — Teknik Sepeda Motor</option>
+              </select>
+            </div>
+
+            <div class="span-2">
+              <div id="jurusan-preview-box" class="jurusan-preview">
+                <strong id="jurusan-preview-title">RPL — Rekayasa Perangkat Lunak</strong>
+                <span id="jurusan-preview-desc">Soal bakat 7 dimensi BP3 dan inventori minat akan disesuaikan dengan alur logika pemrograman, debugging, basis data, dan pengembangan aplikasi.</span>
+              </div>
+            </div>
+
+            <div class="span-2">
+              <span class="field-label">Pilih Mode Asesmen</span>
+              <div class="mode-grid" role="radiogroup" aria-label="Pilih Mode Asesmen">
+                <button type="button" id="mode-quick" class="mode-card selected" data-mode="quick" aria-pressed="true">
+                  <div class="mode-head">
+                    <span class="mode-title">Mode Standar HP (29 Butir)</span>
+                    <span class="mode-tag">Direkomendasikan</span>
+                  </div>
+                  <p class="mode-desc">21 soal bakat 7 dimensi BP3 (3/dimensi) + 8 butir inventori minat kerja kejuruan.</p>
+                </button>
+
+                <button type="button" id="mode-full" class="mode-card" data-mode="full" aria-pressed="false">
+                  <div class="mode-head">
+                    <span class="mode-title">Mode Lengkap BP3 (51 Butir)</span>
+                    <span class="mode-tag">Lengkap</span>
+                  </div>
+                  <p class="mode-desc">35 soal bakat 7 dimensi BP3 (5/dimensi) + 16 butir inventori minat kerja kejuruan.</p>
+                </button>
+              </div>
+            </div>
+
+            <div class="span-2">
+              <div class="rules-box">
+                <h3 class="rules-title">Petunjuk Pengerjaan Ujian Siswa</h3>
+                <ul class="rules-list">
+                  <li>Waktu pengerjaan berjalan otomatis sejak Anda menekan tombol mulai.</li>
+                  <li><strong>Tidak ada bocoran kunci jawaban</strong> maupun tanda benar/salah saat Anda memilih opsi jawaban.</li>
+                  <li>Anda bebas berpindah nomor dan <strong>mengubah jawaban kapan saja</strong> sebelum menekan tombol <em>Selesai &amp; Kunci Jawaban</em>.</li>
+                  <li>Setelah jawaban dikunci, skor tidak dapat diubah dan Kartu Hasil Pemetaan Bakat langsung tampil.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="span-2" style="margin-top: 4px;">
+              <button type="submit" id="btn-start-exam" class="btn btn-primary btn-block">
+                <span>Mulai Mengerjakan Tes (29 Butir)</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAHAP 2: RUANG UJIAN INTERAKTIF SISWA
+         ========================================================= -->
+    <section id="stage-2" class="hidden" aria-label="Ruang Ujian Siswa">
+      <!-- Sticky Bar Atas -->
+      <div class="exam-topbar">
+        <div style="min-width:0; flex: 1 1 200px;">
+          <span id="exam-student-chip" class="student-chip">SISWA • 10 RPL 1</span>
+        </div>
+        <div class="exam-stats">
+          <span class="stat-pill timer" title="Waktu berjalan">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span id="exam-timer">00:00</span>
+          </span>
+          <span class="stat-pill" id="exam-answered-pill">Terjawab: 0/29</span>
+          <button type="button" id="btn-open-drawer" class="btn-drawer-toggle">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>Daftar Soal</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="progress-track" aria-hidden="true">
+        <div id="exam-progress-fill" class="progress-fill"></div>
+      </div>
+
+      <!-- Kartu Butir Soal -->
+      <div class="card">
+        <div class="card-body">
+          <div class="question-meta">
+            <span id="q-dim-badge" class="dim-badge">1. Kemampuan Klerikal</span>
+            <span id="q-pos-label" class="q-counter">Soal 1 dari 29</span>
+          </div>
+
+          <div id="q-visual-box" class="visual-box hidden"></div>
+
+          <div id="q-prompt" class="question-prompt"></div>
+
+          <div id="q-options" class="options-stack" role="radiogroup" aria-label="Pilihan Jawaban"></div>
+        </div>
+      </div>
+
+      <!-- Navigasi Bawah Sticky Ramah Jempol -->
+      <div class="exam-bottom-bar">
+        <div class="exam-bottom-inner">
+          <button type="button" id="btn-prev-q" class="btn btn-secondary">
+            &larr; Sebelumnya
+          </button>
+          <div id="bottom-q-indicator" class="nav-indicator">1 / 29</div>
+          <button type="button" id="btn-next-q" class="btn btn-primary">
+            Selanjutnya &rarr;
+          </button>
+          <button type="button" id="btn-finish-q" class="btn btn-success hidden">
+            Selesai &amp; Kunci Jawaban
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAHAP 3: KARTU HASIL & LAPORAN PEMETAAN BAKAT SISWA
+         ========================================================= -->
+    <section id="stage-3" class="hidden" aria-label="Hasil Pemetaan Bakat Siswa">
+      <div class="report-actions no-print">
+        <button type="button" id="btn-print-pdf" class="btn btn-primary">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span>Cetak / Simpan PDF Hasil</span>
+        </button>
+        <button type="button" id="btn-download-txt" class="btn btn-secondary">
+          <span>Unduh Ringkasan (.txt)</span>
+        </button>
+        <button type="button" id="btn-download-json" class="btn btn-secondary">
+          <span>Unduh Data (.json)</span>
+        </button>
+        <button type="button" id="btn-reset-exam" class="btn btn-secondary">
+          <span>Tes Ulang / Siswa Baru</span>
+        </button>
+      </div>
+
+      <article class="report-sheet">
+        <div class="rep-kop">
+          <div>
+            <p class="rep-kop-agency">Kemendikdasmen &bull; Balai Pengelolaan Pengujian Pendidikan</p>
+            <h2 class="rep-kop-title">HASIL PEMETAAN ASESMEN BAKAT &amp; MINAT SISWA</h2>
+            <p class="rep-kop-school">SMKS WIRA BUANA 2 &mdash; Kompetensi Keahlian RPL, TKJ, TKR &amp; TSM</p>
+          </div>
+          <div class="rep-emblem" aria-hidden="true">
+            <span>BP3</span>
+            <span style="font-size:8px; opacity:0.85;">WB 2</span>
+          </div>
+        </div>
+
+        <div class="rep-identity">
+          <div>
+            <h3 id="rep-nama" class="rep-student-name">-</h3>
+            <p class="rep-meta-line">
+              NISN: <strong id="rep-nisn">-</strong> &bull;
+              Kelas: <strong id="rep-kelas">-</strong> &bull;
+              Jurusan: <strong id="rep-jurusan">-</strong>
+            </p>
+          </div>
+          <div class="rep-date-box">
+            <div>Tanggal Pelaksanaan</div>
+            <strong id="rep-tanggal" style="color:#0f172a;">-</strong>
+          </div>
+        </div>
+
+        <h4 class="sec-heading">
+          <span>3 Bakat Terbaik (Potensi Tertinggi BP3)</span>
+          <span style="font-size:11px; font-weight:600; color:#64748b;">Peringkat 1 &ndash; 3</span>
+        </h4>
+        <div id="rep-top3-grid" class="top3-grid"></div>
+
+        <h4 class="sec-heading">
+          <span>7 Dimensi Kemampuan (Acuan BP3)</span>
+          <span style="font-size:11px; font-weight:600; color:#64748b;">Baik (&ge;65) &bull; Sedang (40&ndash;64) &bull; Kurang (&lt;40)</span>
+        </h4>
+        <div id="rep-dimensions-list" class="dim-list"></div>
+
+        <h4 class="sec-heading">
+          <span>Pemetaan Kecocokan 4 Jurusan SMKS Wira Buana 2</span>
+          <span id="rep-fit-status" style="font-size:11px; font-weight:800; color:#0369a1;">-</span>
+        </h4>
+        <div id="rep-jurusan-grid" class="jurusan-grid"></div>
+        <div id="rep-recommendation-note" class="recommendation-note"></div>
+
+        <div class="rep-footer">
+          <p style="margin:0 0 4px; font-style:italic; font-weight:600; color:#1e293b;">
+            "Hasil tes merupakan bahan pertimbangan pemetaan potensi diri, bukan penentu mutlak. Konsultasikan hasil ini bersama Guru BK dan Wali Kelas di SMKS Wira Buana 2."
+          </p>
+          <p style="margin:0;">
+            &copy; <span id="rep-year">2026</span> SMKS Wira Buana 2 &bull; Instrumen Asesmen Bakat &amp; Minat Siswa (Acuan BP3 Kemendikdasmen)
+          </p>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       MODAL DAFTAR NOMOR SOAL
+       ========================================================= -->
+  <div id="drawer-modal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3 id="drawer-title" class="modal-title">Daftar Nomor Soal</h3>
+        <button type="button" id="btn-close-drawer" class="btn-close" aria-label="Tutup daftar soal">&times;</button>
+      </div>
+      <div id="drawer-num-grid" class="num-grid"></div>
+      <div class="legend-row">
+        <span><i class="legend-dot" style="background:#0369a1;"></i>Sudah Dijawab</span>
+        <span><i class="legend-dot" style="background:#f8fafc; border:1.5px solid #cbd5e1;"></i>Belum Dijawab</span>
+        <span><i class="legend-dot" style="background:#ffffff; border:2px solid #0f172a;"></i>Sedang Dibuka</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL KONFIRMASI KUNCI JAWABAN
+       ========================================================= -->
+  <div id="confirm-modal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-panel" style="max-width:440px;">
+      <div class="modal-head">
+        <h3 id="confirm-title" class="modal-title">Selesai &amp; Kunci Jawaban?</h3>
+        <button type="button" id="btn-close-confirm" class="btn-close" aria-label="Tutup konfirmasi">&times;</button>
+      </div>
+      <p id="confirm-summary-text" style="font-size:14px; color:#334155; margin:0 0 18px; line-height:1.55;"></p>
+      <div style="display:flex; gap:10px; justify-content:flex-end;">
+        <button type="button" id="btn-cancel-finish" class="btn btn-secondary">Kembali ke Soal</button>
+        <button type="button" id="btn-confirm-finish" class="btn btn-success">Ya, Kunci Jawaban</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL KONFIRMASI TES ULANG / SISWA BARU
+       ========================================================= -->
+  <div id="reset-modal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="reset-title">
+    <div class="modal-panel" style="max-width:440px;">
+      <div class="modal-head">
+        <h3 id="reset-title" class="modal-title">Mulai Tes Ulang / Siswa Baru?</h3>
+        <button type="button" id="btn-close-reset" class="btn-close" aria-label="Tutup konfirmasi reset">&times;</button>
+      </div>
+      <p style="font-size:14px; color:#334155; margin:0 0 18px; line-height:1.55;">
+        Sesi hasil ujian saat ini akan dihapus agar siswa baru dapat mengisi identitas dan mengerjakan tes dari awal. Pastikan Anda sudah mencetak atau mengunduh hasil jika diperlukan.
+      </p>
+      <div style="display:flex; gap:10px; justify-content:flex-end;">
+        <button type="button" id="btn-cancel-reset" class="btn btn-secondary">Batal</button>
+        <button type="button" id="btn-confirm-reset" class="btn btn-primary">Ya, Reset Sesi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL PANDUAN PASANG DI HP (ANDROID & IOS)
+       ========================================================= -->
+  <div id="install-modal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="install-title">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3 id="install-title" class="modal-title">Pasang Aplikasi di Layar Utama HP</h3>
+        <button type="button" id="btn-close-install" class="btn-close" aria-label="Tutup panduan HP">&times;</button>
+      </div>
+      <div style="display:grid; gap:12px; font-size:13px; color:#334155;">
+        <div style="background:#f0f9ff; border:1px solid #bae6fd; border-radius:12px; padding:12px;">
+          <strong style="color:#0c4a6e; display:block; margin-bottom:4px;">HP Android (Google Chrome)</strong>
+          1. Buka tautan aplikasi ini di <strong>Chrome</strong>.<br>
+          2. Ketuk ikon <strong>titik tiga (&vellip;)</strong> di kanan atas.<br>
+          3. Pilih <strong>Tambahkan ke layar utama</strong> atau <strong>Instal aplikasi</strong>.
+        </div>
+        <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:12px; padding:12px;">
+          <strong style="color:#166534; display:block; margin-bottom:4px;">iPhone / iPad (Safari iOS)</strong>
+          1. Buka tautan aplikasi ini di <strong>Safari</strong>.<br>
+          2. Ketuk ikon <strong>Bagikan (Share)</strong> di bilah bawah.<br>
+          3. Pilih <strong>Tambah ke Layar Utama (Add to Home Screen)</strong> lalu ketuk <strong>Tambah</strong>.
+        </div>
+      </div>
+      <div style="margin-top:16px; text-align:right;">
+        <button type="button" id="btn-ok-install" class="btn btn-primary">Mengerti</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden no-print" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         1. INISIALISASI PWA MANIFEST & IKON INLINE (MANDIRI TANPA EKSTERNAL)
+         ===================================================================== */
+      function initInlinePWA() {
+        try {
+          var svgIcon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">' +
+            '<rect width="192" height="192" rx="40" fill="#0c4a6e"/>' +
+            '<path d="M96 42L164 78L96 114L28 78L96 42Z" fill="#38bdf8"/>' +
+            '<path d="M52 96V130C52 142 72 152 96 152C120 152 140 142 140 130V96L96 120L52 96Z" fill="#ffffff"/>' +
+            '</svg>';
+          var iconDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+
+          var appleLink = document.getElementById('apple-touch-icon-link');
+          if (appleLink) appleLink.setAttribute('href', iconDataUrl);
+
+          var manifestObj = {
+            name: 'Asesmen Bakat & Minat Siswa — SMKS Wira Buana 2',
+            short_name: 'ABM Siswa WB2',
+            description: 'Aplikasi Tes Mandiri Asesmen Bakat & Minat Siswa SMKS Wira Buana 2 (Acuan BP3 Kemendikdasmen)',
+            start_url: '.',
+            display: 'standalone',
+            background_color: '#f1f5f9',
+            theme_color: '#0f172a',
+            icons: [
+              {
+                src: iconDataUrl,
+                sizes: '192x192',
+                type: 'image/svg+xml',
+                purpose: 'any maskable'
+              }
+            ]
+          };
+
+          var manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+          var manifestUrl = URL.createObjectURL(manifestBlob);
+          var manifestLink = document.getElementById('pwa-manifest-link');
+          if (manifestLink) manifestLink.setAttribute('href', manifestUrl);
+        } catch (e) {
+          // Abaikan jika browser membatasi blob manifest pada file lokal
+        }
+      }
+
+      /* =====================================================================
+         2. SAFE STORAGE WRAPPER (LOCALSTORAGE + IN-MEMORY FALLBACK)
+         ===================================================================== */
+      var memStore = {};
+      var STORAGE_KEY = 'wb2_student_abm_session_v1';
+
+      function safeGet(key) {
+        try {
+          if (window.localStorage) {
+            return window.localStorage.getItem(key);
+          }
+        } catch (e) {}
+        return Object.prototype.hasOwnProperty.call(memStore, key) ? memStore[key] : null;
+      }
+
+      function safeSet(key, val) {
+        memStore[key] = String(val);
+        try {
+          if (window.localStorage) {
+            window.localStorage.setItem(key, String(val));
+          }
+        } catch (e) {}
+      }
+
+      function safeRemove(key) {
+        delete memStore[key];
+        try {
+          if (window.localStorage) {
+            window.localStorage.removeItem(key);
+          }
+        } catch (e) {}
+      }
+
+      /* =====================================================================
+         3. DATA 7 DIMENSI KEMAMPUAN BP3 & 4 JURUSAN SMKS WIRA BUANA 2
+         ===================================================================== */
+      var DIMENSIONS = [
+        {
+          id: 'klerikal',
+          name: 'Kemampuan Klerikal',
+          shortName: 'Klerikal',
+          desc: {
+            baik: 'Siswa menunjukkan ketelitian, kecepatan, konsistensi, dan daya ingat yang sangat baik dalam memeriksa data, kode, maupun urutan prosedur kerja. Koordinasi antara perhatian dan ketepatan tindakan terjaga optimal.',
+            sedang: 'Siswa cukup mampu menyelesaikan tugas-tugas berulang yang terstruktur dengan tingkat ketelitian memadai pada kondisi normal, namun tetap perlu menjaga konsistensi saat menghadapi data teknis yang padat.',
+            kurang: 'Siswa masih mengalami kendala ketika menyelesaikan tugas sederhana dan berulang yang menuntut kecepatan, ketelitian, dan konsistensi. Kemampuan memeriksa detail kode, spesifikasi, dan pencatatan sistematis perlu terus dilatih.'
+          }
+        },
+        {
+          id: 'bahasa',
+          name: 'Kemampuan Penggunaan Bahasa',
+          shortName: 'Penggunaan Bahasa',
+          desc: {
+            baik: 'Siswa mampu menangkap gagasan utama maupun rincian informasi dari teks petunjuk teknis secara akurat, serta menguasai kaidah bahasa baku untuk menyusun laporan atau dokumentasi kerja.',
+            sedang: 'Siswa cukup memahami pokok pikiran dari bacaan atau instruksi kerja sederhana, namun ketepatan menelaah struktur kalimat kompleks serta penyusunan laporan tertulis masih perlu diperkuat.',
+            kurang: 'Siswa belum optimal dalam menangkap gagasan dari kalimat atau bacaan teknis serta masih terbatas dalam penguasaan tata bahasa baku untuk menyusun laporan maupun dokumentasi kerja.'
+          }
+        },
+        {
+          id: 'mekanik',
+          name: 'Kemampuan Mekanik',
+          shortName: 'Mekanik',
+          desc: {
+            baik: 'Siswa memahami dengan baik prinsip kerja komponen, mekanisme transmisi tenaga/alur sistem, serta hubungan antarbagian dalam perangkat teknis maupun kendaraan.',
+            sedang: 'Siswa memahami prinsip dasar pengoperasian perangkat atau sistem sederhana, tetapi analisis hubungan antarbagian saat terjadi perubahan beban atau gangguan masih perlu diasah.',
+            kurang: 'Siswa masih perlu memperkuat pemahaman mengenai fungsi komponen, prinsip kerja mekanis, serta hubungan antarbagian dalam suatu sistem atau peralatan teknis.'
+          }
+        },
+        {
+          id: 'kuantitatif',
+          name: 'Kemampuan Kuantitatif',
+          shortName: 'Kuantitatif',
+          desc: {
+            baik: 'Siswa menguasai operasi bilangan, perbandingan/rasio, persentase, serta estimasi numerik dengan sangat baik untuk memecahkan perhitungan teknis secara tepat.',
+            sedang: 'Siswa cukup mampu melakukan perhitungan dasar dan membaca data angka sederhana, namun pada soal cerita bertingkat atau konversi rasio masih perlu ketelitian tambahan.',
+            kurang: 'Siswa masih mengalami kendala dalam mengolah informasi numerik, menentukan strategi perhitungan rasio/persentase, serta menafsirkan hubungan angka secara matematis.'
+          }
+        },
+        {
+          id: 'penalaran',
+          name: 'Kemampuan Penalaran',
+          shortName: 'Penalaran',
+          desc: {
+            baik: 'Siswa memiliki kemampuan berpikir logis, analitis, dan sistematis dalam menarik simpulan serta menelusuri hubungan sebab-akibat pada permasalahan baru.',
+            sedang: 'Siswa cukup mampu menarik simpulan logis dari informasi langsung, namun pada alur logika bercabang atau pemecahan masalah multi-kondisi masih perlu latihan terarah.',
+            kurang: 'Siswa masih memerlukan latihan dalam menghubungkan berbagai informasi/gejala secara logis serta menggeneralisasikan aturan untuk memecahkan masalah baru.'
+          }
+        },
+        {
+          id: 'spasial',
+          name: 'Kemampuan Spasial',
+          shortName: 'Spasial',
+          desc: {
+            baik: 'Siswa memiliki daya bayang ruang dan visualisasi struktur yang sangat baik, termasuk memutar objek, membaca jaring-jaring/topologi, dan memahami proyeksi bentuk.',
+            sedang: 'Siswa cukup mampu mengenali bentuk visual sederhana, namun ketika melakukan rotasi mental atau proyeksi sudut pandang yang lebih kompleks masih perlu dilatih.',
+            kurang: 'Siswa masih terbatas pada pengenalan pola gambar sederhana dan perlu melatih kemampuan visualisasi ruang, rotasi bentuk, serta pembacaan skema/topologi visual.'
+          }
+        },
+        {
+          id: 'verbal',
+          name: 'Kemampuan Verbal',
+          shortName: 'Verbal',
+          desc: {
+            baik: 'Siswa menguasai konsep istilah, analogi hubungan makna, dan pengelompokan istilah teknis secara tepat dan komunikatif.',
+            sedang: 'Siswa cukup memahami arti istilah umum dan analogi sederhana, namun ketepatan dalam analogi konseptual dan klasifikasi istilah spesifik masih perlu diperkaya.',
+            kurang: 'Siswa masih perlu memperkaya pemahaman konsep istilah, hubungan analogi kata, serta pengelompokan istilah berdasarkan kesamaan maupun perbedaannya.'
+          }
+        }
+      ];
+
+      var JURUSAN_INFO = {
+        RPL: {
+          name: 'Rekayasa Perangkat Lunak',
+          preview: 'Soal bakat 7 dimensi BP3 dan inventori minat disesuaikan dengan alur logika pemrograman, debugging, basis data, dan pengembangan aplikasi.',
+          tagline: 'Pengembangan Perangkat Lunak, Algoritma & Sistem Aplikasi',
+          careers: 'Programmer, Web/Mobile Developer, Software Tester (QA), Database Analyst',
+          weights: { klerikal: 0.20, bahasa: 0.10, mekanik: 0.05, kuantitatif: 0.25, penalaran: 0.30, spasial: 0.05, verbal: 0.05 }
+        },
+        TKJ: {
+          name: 'Teknik Komputer & Jaringan',
+          preview: 'Soal bakat 7 dimensi BP3 dan inventori minat disesuaikan dengan topologi jaringan, konfigurasi IP/router, troubleshooting perangkat, dan server.',
+          tagline: 'Infrastruktur Jaringan Komputer, Server & Keamanan Sistem',
+          careers: 'Network Technician, IT Support, Junior System/Network Administrator',
+          weights: { klerikal: 0.20, bahasa: 0.05, mekanik: 0.15, kuantitatif: 0.15, penalaran: 0.25, spasial: 0.15, verbal: 0.05 }
+        },
+        TKR: {
+          name: 'Teknik Kendaraan Ringan',
+          preview: 'Soal bakat 7 dimensi BP3 dan inventori minat disesuaikan dengan sistem mekanika mobil, kelistrikan kendaraan, transmisi, dan perawatan berkala.',
+          tagline: 'Mekanika Otomotif Roda 4, Kelistrikan Bodi & Perawatan Sasis',
+          careers: 'Teknisi Otomotif Mobil, Service Advisor, Mekanik Perawatan Berkala',
+          weights: { klerikal: 0.15, bahasa: 0.05, mekanik: 0.30, kuantitatif: 0.20, penalaran: 0.10, spasial: 0.15, verbal: 0.05 }
+        },
+        TSM: {
+          name: 'Teknik Sepeda Motor',
+          preview: 'Soal bakat 7 dimensi BP3 dan inventori minat disesuaikan dengan mekanika sepeda motor, transmisi/CVT, injeksi, dan perawatan bengkel motor.',
+          tagline: 'Mekanika Sepeda Motor, Sistem Injeksi/CVT & Wirausaha Bengkel',
+          careers: 'Mekanik Sepeda Motor, Teknisi Tune-Up & Injeksi, Wirausahawan Bengkel',
+          weights: { klerikal: 0.20, bahasa: 0.05, mekanik: 0.35, kuantitatif: 0.10, penalaran: 0.10, spasial: 0.15, verbal: 0.05 }
+        }
+      };
+
+      /* =====================================================================
+         4. BANK SOAL BAKAT BP3 ADAPTIF JURUSAN (35 SOAL: 5 x 7 DIMENSI)
+         ===================================================================== */
+      var BAKAT_BANK = [
+        // 1. KLERIKAL (dimIndex: 0)
+        {
+          dimIndex: 0, weight: 15,
+          textByJurusan: {
+            RPL: 'Manakah baris kode/ID endpoint API berikut yang <strong>identik secara persis</strong> (huruf besar-kecil dan tanda baca) dengan kode acuan: <code>API_v2-User_Auth#09</code> ?',
+            TKJ: 'Manakah string konfigurasi/SSID berikut yang <strong>identik secara persis</strong> (huruf besar-kecil dan tanda baca) dengan acuan: <code>NET-WB2_VLAN10-x9</code> ?',
+            TKR: 'Manakah kode suku cadang kendaraan berikut yang <strong>identik secara persis</strong> (huruf, angka, dan tanda hubung) dengan acuan: <code>TKR-4G15-BRK204-A</code> ?',
+            TSM: 'Manakah kode komponen sepeda motor berikut yang <strong>identik secara persis</strong> (huruf, angka, dan tanda hubung) dengan acuan: <code>TSM-CVT110-R408-B</code> ?'
+          },
+          optionsByJurusan: {
+            RPL: ['API_v2-User_Auth#09', 'API_v2-User_Auth#O9', 'API_V2-User_Auth#09', 'API_v2_User_Auth#09'],
+            TKJ: ['NET-WB2_VLAN10-x9', 'NET-WB2_VLAN10-X9', 'NET-WB2-VLAN10-x9', 'NET_WB2_VLAN10-x9'],
+            TKR: ['TKR-4G15-BRK204-A', 'TKR-4G15-BRK2O4-A', 'TKR-4615-BRK204-A', 'TKR_4G15-BRK204-A'],
+            TSM: ['TSM-CVT110-R408-B', 'TSM-CVT11O-R408-B', 'TSM-CVT110-R4O8-B', 'TSM_CVT110-R408-B']
+          },
+          correct: 0
+        },
+        {
+          dimIndex: 0, weight: 18,
+          textByJurusan: {
+            RPL: 'Hitunglah berapa kali simbol titik koma ( <strong>;</strong> ) muncul pada potongan baris kode berikut:<br><code>let a=1; let b=2; if(a&lt;b){print(a);} // end;</code>',
+            TKJ: 'Hitunglah berapa kali tanda titik dua ( <strong>:</strong> ) muncul pada catatan log interface berikut:<br><code>eth0: UP | 192.168.10.1:80 | link: OK | rx: 120:04</code>',
+            TKR: 'Hitunglah berapa kali angka <strong>7</strong> muncul pada deretan kode inspeksi berikut:<br><code>7 4 9 7 2 7 8 1 7 5 6 7 3</code>',
+            TSM: 'Hitunglah berapa kali angka <strong>8</strong> muncul pada deretan nomor seri komponen berikut:<br><code>8 3 5 8 9 8 2 6 8 1 4 8 7</code>'
+          },
+          options: ['3 kali', '4 kali', '5 kali', '6 kali'],
+          correct: 1
+        },
+        {
+          dimIndex: 0, weight: 20,
+          textByJurusan: {
+            RPL: 'Jika nama berkas program diurutkan berdasarkan <strong>abjad (A &rarr; Z)</strong>, urutan manakah yang tepat?<br>1) <code>userController.js</code> &nbsp; 2) <code>AuthService.js</code> &nbsp; 3) <code>appConfig.js</code>',
+            TKJ: 'Jika hostname perangkat jaringan diurutkan berdasarkan <strong>abjad (A &rarr; Z)</strong>, urutan manakah yang tepat?<br>1) <code>SW-Core-01</code> &nbsp; 2) <code>AP-Lantai2</code> &nbsp; 3) <code>RTR-Utama</code>',
+            TKR: 'Jika daftar item servis berkala diurutkan sesuai <strong>abjad (A &rarr; Z)</strong>, urutan manakah yang tepat?<br>1) <em>Filter Udara</em> &nbsp; 2) <em>Busi Iridium</em> &nbsp; 3) <em>Aki Kering</em>',
+            TSM: 'Jika daftar komponen motor diurutkan sesuai <strong>abjad (A &rarr; Z)</strong>, urutan manakah yang tepat?<br>1) <em>Roller CVT</em> &nbsp; 2) <em>Kampas Rem</em> &nbsp; 3) <em>Aki 12V</em>'
+          },
+          optionsByJurusan: {
+            RPL: ['3 – 2 – 1', '1 – 3 – 2', '2 – 3 – 1', '3 – 1 – 2'],
+            TKJ: ['2 – 3 – 1', '3 – 2 – 1', '1 – 2 – 3', '2 – 1 – 3'],
+            TKR: ['3 – 2 – 1', '1 – 3 – 2', '3 – 1 – 2', '2 – 3 – 1'],
+            TSM: ['3 – 2 – 1', '1 – 3 – 2', '3 – 1 – 2', '2 – 1 – 3']
+          },
+          correct: 0
+        },
+        {
+          dimIndex: 0, weight: 22,
+          textByJurusan: {
+            RPL: 'Manakah catatan berikut yang <strong>identik secara persis</strong> dengan acuan:<br><code>ID: USR-8821 | VER: 1.04b</code>',
+            TKJ: 'Manakah catatan berikut yang <strong>identik secara persis</strong> dengan acuan:<br><code>MAC: 00-1B-44-8C | VLAN: 204</code>',
+            TKR: 'Manakah catatan berikut yang <strong>identik secara persis</strong> dengan acuan:<br><code>Unit: TKR-11A | Tekanan: 32 PSI</code>',
+            TSM: 'Manakah catatan berikut yang <strong>identik secara persis</strong> dengan acuan:<br><code>Unit: TSM-07B | Celah: 0.15 mm</code>'
+          },
+          optionsByJurusan: {
+            RPL: ['ID: USR-8821 | VER: 1.04B', 'ID: USR-8821 | VER: 1.04b', 'ID: USR-8812 | VER: 1.04b', 'ID: USR-8821 | VER: 1.40b'],
+            TKJ: ['MAC: 00-1B-44-8C | VLAN: 240', 'MAC: 00-18-44-8C | VLAN: 204', 'MAC: 00-1B-44-8C | VLAN: 204', 'MAC: 00-1B-44-80 | VLAN: 204'],
+            TKR: ['Unit: TKR-11A | Tekanan: 32 PSI', 'Unit: TKR-11A | Tekanan: 23 PSI', 'Unit: TKR-11B | Tekanan: 32 PSI', 'Unit: TKR-1A1 | Tekanan: 32 PSI'],
+            TSM: ['Unit: TSM-07B | Celah: 0.51 mm', 'Unit: TSM-07B | Celah: 0.15 mm', 'Unit: TSM-70B | Celah: 0.15 mm', 'Unit: TSM-07A | Celah: 0.15 mm']
+          },
+          correctByJurusan: { RPL: 1, TKJ: 2, TKR: 0, TSM: 1 }
+        },
+        {
+          dimIndex: 0, weight: 25,
+          textByJurusan: {
+            RPL: 'Dalam pencatatan tiket bug aplikasi, terdapat 6 tiket Kritis, 9 tiket Tinggi, dan 5 tiket Sedang. Berapa total tiket dan berapa persen tiket Kritis?',
+            TKJ: 'Dalam rekap gangguan jaringan sekolah, tercatat 4 gangguan kabel fiber, 8 gangguan akses Wi-Fi, dan 8 gangguan perangkat klien. Berapa total gangguan dan berapa persen gangguan fiber?',
+            TKR: 'Dalam rekap servis kendaraan di bengkel TKR, tercatat 5 unit servis rem, 10 unit ganti oli mesin, dan 5 unit spooring. Berapa total unit dan berapa persen servis rem?',
+            TSM: 'Dalam rekap servis sepeda motor di bengkel TSM, tercatat 6 unit servis CVT, 9 unit ganti oli, dan 5 unit penyetelan rantai. Berapa total unit dan berapa persen servis CVT?'
+          },
+          optionsByJurusan: {
+            RPL: ['20 tiket dan 30%', '20 tiket dan 25%', '18 tiket dan 30%', '22 tiket dan 35%'],
+            TKJ: ['20 gangguan dan 20%', '20 gangguan dan 25%', '18 gangguan dan 20%', '24 gangguan dan 15%'],
+            TKR: ['20 unit dan 25%', '20 unit dan 20%', '15 unit dan 25%', '25 unit dan 25%'],
+            TSM: ['20 unit dan 30%', '20 unit dan 25%', '18 unit dan 30%', '24 unit dan 20%']
+          },
+          correct: 0
+        },
+
+        // 2. PENGGUNAAN BAHASA (dimIndex: 1)
+        {
+          dimIndex: 1, weight: 15,
+          textByJurusan: {
+            RPL: 'Bacalah kutipan spesifikasi berikut:<br><em>"Modul autentikasi memvalidasi kredensial pengguna sebelum menerbitkan token sesi agar data akun tetap terlindungi."</em><br>Gagasan utama kutipan tersebut adalah...',
+            TKJ: 'Bacalah catatan teknis jaringan berikut:<br><em>"Firewall menyaring paket data berdasarkan aturan port dan alamat IP untuk mencegah akses tidak sah ke jaringan lokal."</em><br>Gagasan utama catatan tersebut adalah...',
+            TKR: 'Bacalah petunjuk perawatan berikut:<br><em>"Pemeriksaan ketinggian air radiator secara rutin mencegah terjadinya panas berlebih pada komponen mesin kendaraan."</em><br>Gagasan utama petunjuk tersebut adalah...',
+            TSM: 'Bacalah petunjuk perawatan berikut:<br><em>"Penyetelan kekencangan rantai roda yang tepat menjaga penyaluran tenaga mesin tetap halus dan mencegah rantai terlepas."</em><br>Gagasan utama petunjuk tersebut adalah...'
+          },
+          optionsByJurusan: {
+            RPL: [
+              'Validasi kredensial melindungi data akun melalui token sesi.',
+              'Token sesi dibuat setelah pengguna keluar dari aplikasi.',
+              'Modul autentikasi hanya digunakan untuk menghapus akun.',
+              'Data akun tidak memerlukan proses pemeriksaan awal.'
+            ],
+            TKJ: [
+              'Firewall menyaring paket data untuk mengamankan jaringan lokal.',
+              'Alamat IP hanya digunakan untuk mematikan perangkat jaringan.',
+              'Jaringan lokal tidak memerlukan aturan penyaringan paket.',
+              'Firewall berfungsi menggandakan kecepatan kabel LAN.'
+            ],
+            TKR: [
+              'Cek air radiator rutin mencegah mesin panas berlebih.',
+              'Air radiator hanya perlu diperiksa saat mesin mogok total.',
+              'Panas berlebih disebabkan oleh warna cairan pendingin.',
+              'Radiator tidak berpengaruh pada suhu kerja mesin.'
+            ],
+            TSM: [
+              'Kekencangan rantai tepat menjaga penyaluran tenaga dan keamanan.',
+              'Rantai roda harus dikencangkan sekencang mungkin tanpa kendur.',
+              'Penyetelan rantai hanya dilakukan saat mengganti spion.',
+              'Rantai roda tidak memengaruhi tenaga ke roda belakang.'
+            ]
+          },
+          correct: 0
+        },
+        {
+          dimIndex: 1, weight: 18,
+          textByJurusan: {
+            RPL: 'Penulisan dokumentasi teknis yang paling sesuai dengan kaidah bahasa Indonesia baku adalah...',
+            TKJ: 'Penulisan berita acara instalasi jaringan yang paling sesuai dengan kaidah bahasa Indonesia baku adalah...',
+            TKR: 'Penulisan laporan hasil pemeriksaan kendaraan yang paling sesuai dengan kaidah bahasa Indonesia baku adalah...',
+            TSM: 'Penulisan catatan servis sepeda motor yang paling sesuai dengan kaidah bahasa Indonesia baku adalah...'
+          },
+          optionsByJurusan: {
+            RPL: [
+              'Aplikasi mencatat seluruh aktivitas login ke dalam basis data secara otomatis.',
+              'Aplikasi ngebikin log login masuk kedatabase gitu aja.',
+              'Seluruh login di catat sama sistem database nya.',
+              'Aplikasi bikin catatan login ke basis-data.'
+            ],
+            TKJ: [
+              'Teknisi menguji konektivitas antarperangkat menggunakan perintah ping.',
+              'Teknisi nge-ping kabel biar nyambung semua gitu.',
+              'Konektivitas di tes sama teknisi di lab.',
+              'Teknisi bikin jaringan nyambung di semua PC.'
+            ],
+            TKR: [
+              'Teknisi mengukur tegangan baterai menggunakan multimeter digital.',
+              'Teknisi ngecek aki pake avometer biar tau setrumnya.',
+              'Tegangan aki di ukur sama siswa di bengkel.',
+              'Teknisi bikin setrum aki normal kembali.'
+            ],
+            TSM: [
+              'Mekanik membersihkan saringan udara dan memeriksa kondisi busi.',
+              'Mekanik bersihin filter udara trus cek businya aja.',
+              'Busi di cek sama mekanik waktu tune up.',
+              'Mekanik bikin motor gampang di stater.'
+            ]
+          },
+          correct: 0
+        },
+        {
+          dimIndex: 1, weight: 20,
+          textByJurusan: {
+            RPL: 'Kata baku yang tepat untuk melengkapi kalimat: <em>"Tim pengembang melakukan ... fitur pencarian sebelum aplikasi dirilis."</em>',
+            TKJ: 'Kata baku yang tepat untuk melengkapi kalimat: <em>"Administrator melakukan ... perangkat router agar konfigurasi berjalan optimal."</em>',
+            TKR: 'Kata baku yang tepat untuk melengkapi kalimat: <em>"Teknisi melakukan ... alat ukur tekanan sebelum digunakan pada pelanggan."</em>',
+            TSM: 'Kata baku yang tepat untuk melengkapi kalimat: <em>"Mekanik melakukan ... komponen injektor agar semprotan bahan bakar presisi."</em>'
+          },
+          optionsByJurusan: {
+            RPL: ['verifikasi', 'veripikasi', 'ferifikasi', 'verifikasy'],
+            TKJ: ['konfigurasi', 'konpigurasi', 'configurasi', 'konfigurasy'],
+            TKR: ['kalibrasi', 'kalibrasy', 'calibrasi', 'kaliberasi'],
+            TSM: ['standarisasi', 'standartisasi', 'standarisasy', 'standarlisasi']
+          },
+          correct: 0
+        },
+        {
+          dimIndex: 1, weight: 22,
+          textByJurusan: {
+            RPL: 'Kalimat manakah yang menggunakan <strong>tanda baca</strong> secara tepat dalam narasi teknis?',
+            TKJ: 'Kalimat manakah yang menggunakan <strong>tanda baca</strong> secara tepat dalam laporan teknis?',
+            TKR: 'Kalimat manakah yang menggunakan <strong>tanda baca</strong> secara tepat dalam laporan bengkel?',
+            TSM: 'Kalimat manakah yang menggunakan <strong>tanda baca</strong> secara tepat dalam laporan bengkel?'
+          },
+          optionsByJurusan: {
+            RPL: [
+              'Pengembang menyiapkan tiga komponen utama: antarmuka, basis data, dan API.',
+              'Pengembang menyiapkan tiga komponen utama, antarmuka, basis data dan API.',
+              'Pengembang menyiapkan tiga komponen utama; antarmuka, basis data, dan API.',
+              'Pengembang menyiapkan: tiga komponen utama antarmuka, basis data, dan API.'
+            ],
+            TKJ: [
+              'Perangkat jaringan yang diperiksa meliputi: router, switch, dan access point.',
+              'Perangkat jaringan yang diperiksa meliputi router, switch dan access point:',
+              'Perangkat jaringan yang diperiksa meliputi; router, switch, dan access point.',
+              'Perangkat jaringan, yang diperiksa meliputi router switch dan access point.'
+            ],
+            TKR: [
+              'Komponen sistem rem yang diperiksa meliputi: kampas, cakram, dan kaliper.',
+              'Komponen sistem rem yang diperiksa meliputi kampas, cakram dan kaliper:',
+              'Komponen sistem rem yang diperiksa meliputi; kampas, cakram, dan kaliper.',
+              'Komponen sistem rem, yang diperiksa meliputi kampas cakram dan kaliper.'
+            ],
+            TSM: [
+              'Bagian CVT yang diperiksa meliputi: v-belt, roller, dan rumah kopling.',
+              'Bagian CVT yang diperiksa meliputi v-belt, roller dan rumah kopling:',
+              'Bagian CVT yang diperiksa meliputi; v-belt, roller, dan rumah kopling.',
+              'Bagian CVT, yang diperiksa meliputi v-belt roller dan rumah kopling.'
+            ]
+          },
+          correct: 0
+        },
+        {
+          dimIndex: 1, weight: 25,
+          textByJurusan: {
+            RPL: 'Kalimat manakah yang mengandung <strong>kesalahan struktur kalimat (kalimat rancu)</strong> dalam laporan proyek?',
+            TKJ: 'Kalimat manakah yang mengandung <strong>kesalahan struktur kalimat (kalimat rancu)</strong> dalam laporan jaringan?',
+            TKR: 'Kalimat manakah yang mengandung <strong>kesalahan struktur kalimat (kalimat rancu)</strong> dalam laporan praktik?',
+            TSM: 'Kalimat manakah yang mengandung <strong>kesalahan struktur kalimat (kalimat rancu)</strong> dalam laporan praktik?'
+          },
+          optionsByJurusan: {
+            RPL: [
+              'Pengujian aplikasi dilakukan untuk memastikan seluruh fitur berjalan sesuai kebutuhan.',
+              'Bagi siswa yang belum menyerahkan dokumentasi kode harap segera melaporkannya.',
+              'Validasi input mencegah terjadinya kesalahan penyimpanan pada basis data.',
+              'Dokumentasi API membantu tim pengembang memahami alur pertukaran data.'
+            ],
+            TKJ: [
+              'Pengujian kabel UTP dilakukan untuk memastikan urutan pin sesuai standar.',
+              'Bagi kelompok yang belum menyelesaikan topologi jaringan harap segera melapor.',
+              'Pengaturan IP statis memudahkan pengelolaan alamat perangkat di laboratorium.',
+              'Catatan konfigurasi membantu teknisi melacak perubahan pengaturan jaringan.'
+            ],
+            TKR: [
+              'Pemeriksaan tekanan ban dilakukan sebelum kendaraan diuji jalan.',
+              'Bagi siswa yang belum mengumpulkan lembar kerja praktik harap segera menyerahkan.',
+              'Penggantian minyak rem berkala menjaga kinerja pengereman tetap optimal.',
+              'Diagnostik sistem kelistrikan membantu menemukan sumber gangguan secara terarah.'
+            ],
+            TSM: [
+              'Pemeriksaan celah katup dilakukan saat kondisi mesin dingin.',
+              'Bagi siswa yang belum menyelesaikan laporan servis berkala harap segera menyerahkan.',
+              'Pembersihan karburator atau injektor membantu pembakaran berlangsung lebih sempurna.',
+              'Pengecekan tekanan ban menjaga kestabilan kemudi sepeda motor.'
+            ]
+          },
+          correct: 1
+        },
+
+        // 3. MEKANIK (dimIndex: 2) dengan SVG Teknis
+        {
+          dimIndex: 2, weight: 15,
+          textByJurusan: {
+            RPL: 'Perhatikan diagram transmisi tiga roda gigi berikut. Jika <strong>Bagian A</strong> berputar searah jarum jam, ke arah manakah <strong>Bagian C</strong> akan bergerak?',
+            TKJ: 'Perhatikan susunan mekanisme tiga roda gigi pendingin/aktuator berikut. Jika <strong>Bagian A</strong> berputar searah jarum jam, ke arah manakah <strong>Bagian C</strong> berputar?',
+            TKR: 'Perhatikan susunan tiga roda gigi transmisi berikut. Jika <strong>Gir A</strong> berputar searah jarum jam, ke arah manakah <strong>Gir C</strong> akan berputar?',
+            TSM: 'Perhatikan susunan tiga roda gigi transmisi berikut. Jika <strong>Gir A</strong> berputar searah jarum jam, ke arah manakah <strong>Gir C</strong> akan berputar?'
+          },
+          visual: '<svg width="260" height="110" viewBox="0 0 260 110" aria-label="Diagram tiga roda gigi bertautan">' +
+            '<circle cx="55" cy="52" r="30" fill="#e0f2fe" stroke="#0284c7" stroke-width="3" stroke-dasharray="7 4"/>' +
+            '<circle cx="55" cy="52" r="8" fill="#0284c7"/>' +
+            '<text x="55" y="100" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">A</text>' +
+            '<path d="M 37 33 A 22 22 0 0 1 73 33" fill="none" stroke="#dc2626" stroke-width="2.5"/>' +
+            '<polygon points="73,28 78,36 68,36" fill="#dc2626"/>' +
+            '<circle cx="116" cy="52" r="25" fill="#fef3c7" stroke="#d97706" stroke-width="3" stroke-dasharray="6 4"/>' +
+            '<circle cx="116" cy="52" r="7" fill="#d97706"/>' +
+            '<text x="116" y="100" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">B</text>' +
+            '<circle cx="177" cy="52" r="30" fill="#dcfce7" stroke="#16a34a" stroke-width="3" stroke-dasharray="7 4"/>' +
+            '<circle cx="177" cy="52" r="8" fill="#16a34a"/>' +
+            '<text x="177" y="100" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">C</text>' +
+            '</svg>',
+          options: [
+            'Searah jarum jam',
+            'Berlawanan arah jarum jam',
+            'Terhenti karena terkunci bagian tengah',
+            'Berputar mundur tanpa menggerakkan bagian tengah'
+          ],
+          correct: 0
+        },
+        {
+          dimIndex: 2, weight: 18,
+          textByJurusan: {
+            RPL: 'Perhatikan sistem tuas pengungkit berikut. Untuk mengangkat beban di sisi kiri dengan gaya tekan paling ringan, di titik manakah gaya ditekan?',
+            TKJ: 'Perhatikan tuas penyeimbang perangkat rak server berikut. Agar beban di kiri terangkat dengan gaya paling ringan, di titik manakah gaya diberikan?',
+            TKR: 'Perhatikan sistem tuas pengungkit berikut. Untuk mengangkat blok mesin seberat 120 kg dengan gaya tekan paling ringan, di titik manakah tuas harus ditekan?',
+            TSM: 'Perhatikan sistem tuas pengungkit berikut. Untuk mengangkat beban mesin di sisi kiri dengan gaya tekan paling ringan, di titik manakah tuas harus ditekan?'
+          },
+          visual: '<svg width="290" height="100" viewBox="0 0 290 100" aria-label="Diagram tuas pengungkit">' +
+            '<rect x="16" y="50" width="258" height="8" rx="3" fill="#475569"/>' +
+            '<rect x="24" y="20" width="42" height="30" rx="4" fill="#ef4444"/>' +
+            '<text x="45" y="39" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">Beban</text>' +
+            '<polygon points="88,58 76,84 100,84" fill="#0284c7"/>' +
+            '<text x="88" y="96" text-anchor="middle" font-size="10" font-weight="bold" fill="#0284c7">Tumpu</text>' +
+            '<circle cx="132" cy="54" r="5" fill="#f59e0b"/><text x="132" y="40" text-anchor="middle" font-size="11" font-weight="bold">A</text>' +
+            '<circle cx="178" cy="54" r="5" fill="#f59e0b"/><text x="178" y="40" text-anchor="middle" font-size="11" font-weight="bold">B</text>' +
+            '<circle cx="224" cy="54" r="5" fill="#f59e0b"/><text x="224" y="40" text-anchor="middle" font-size="11" font-weight="bold">C</text>' +
+            '<circle cx="264" cy="54" r="5" fill="#f59e0b"/><text x="264" y="40" text-anchor="middle" font-size="11" font-weight="bold">D</text>' +
+            '</svg>',
+          options: ['Titik A', 'Titik B', 'Titik C', 'Titik D'],
+          correct: 3
+        },
+        {
+          dimIndex: 2, weight: 20,
+          textByJurusan: {
+            RPL: 'Pada sistem aktuator hidrolik dengan luas penampang piston kecil (A1) = 10 cm&sup2; dan piston besar (A2) = 100 cm&sup2;, berapa gaya tekan F1 untuk menahan beban 10.000 N?',
+            TKJ: 'Pada dongkrak hidrolik teknisi dengan A1 = 10 cm&sup2; dan A2 = 100 cm&sup2;, berapa gaya tekan F1 untuk mengangkat beban 10.000 N?',
+            TKR: 'Perhatikan sistem dongkrak hidrolik bengkel mobil berikut. Jika A1 = 10 cm&sup2; dan A2 = 100 cm&sup2;, berapa gaya tekan F1 untuk mengangkat beban <strong>10.000 N</strong>?',
+            TSM: 'Pada sistem tekanan hidrolik dengan A1 = 10 cm&sup2; dan A2 = 100 cm&sup2;, berapa gaya tekan F1 untuk mengangkat beban <strong>10.000 N</strong>?'
+          },
+          visual: '<svg width="250" height="110" viewBox="0 0 250 110" aria-label="Diagram hukum Pascal hidrolik">' +
+            '<path d="M 35 38 L 35 92 L 205 92 L 205 24 L 145 24 L 145 72 L 65 72 L 65 38 Z" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>' +
+            '<rect x="35" y="32" width="30" height="8" fill="#334155"/>' +
+            '<rect x="145" y="17" width="60" height="10" fill="#334155"/>' +
+            '<text x="50" y="23" text-anchor="middle" font-size="10" font-weight="bold">F1 (A1=10)</text>' +
+            '<text x="175" y="12" text-anchor="middle" font-size="10" font-weight="bold">10.000 N (A2=100)</text>' +
+            '</svg>',
+          options: ['100 N', '500 N', '1.000 N', '2.000 N'],
+          correct: 2
+        },
+        {
+          dimIndex: 2, weight: 22,
+          textByJurusan: {
+            RPL: 'Pada rangkaian indikator pengujian perangkat keras yang disusun <strong>secara paralel</strong> pada sumber 12 Volt, jika satu cabang terputus, apa yang terjadi pada cabang lainnya?',
+            TKJ: 'Pada jalur indikator perangkat jaringan yang disusun <strong>secara paralel</strong> pada sumber 12 Volt, jika satu unit terputus, apa yang terjadi pada unit lainnya?',
+            TKR: 'Pada rangkaian kelistrikan bodi kendaraan, lampu-lampu disusun <strong>secara paralel</strong> pada sumber tegangan 12 Volt. Jika satu lampu putus, apa yang terjadi pada lampu lainnya?',
+            TSM: 'Pada rangkaian kelistrikan sepeda motor, lampu-lampu disusun <strong>secara paralel</strong> pada sumber tegangan 12 Volt. Jika satu lampu putus, apa yang terjadi pada lampu lainnya?'
+          },
+          options: [
+            'Seluruh cabang/lampu lainnya ikut padam karena jalur terputus total.',
+            'Cabang/lampu lainnya tetap berfungsi dengan tegangan/terang yang sama.',
+            'Cabang/lampu lainnya menjadi jauh lebih redup dari kondisi normal.',
+            'Tegangan sumber langsung turun menjadi 0 Volt.'
+          ],
+          correct: 1
+        },
+        {
+          dimIndex: 2, weight: 25,
+          textByJurusan: {
+            RPL: 'Sebuah sistem transmisi gir memiliki roda penggerak <strong>14 gigi</strong> dan roda yang digerakkan <strong>42 gigi</strong>. Jika poros penggerak berputar 600 rpm, berapa putaran poros yang digerakkan?',
+            TKJ: 'Sebuah mekanisme penggerak memiliki gir penggerak <strong>14 mata gigi</strong> dan gir yang digerakkan <strong>42 mata gigi</strong>. Jika poros penggerak berputar 600 rpm, berapa putaran gir yang digerakkan?',
+            TKR: 'Sebuah sistem transmisi gir memiliki gir penggerak <strong>14 mata gigi</strong> dan gir yang digerakkan <strong>42 mata gigi</strong>. Jika poros penggerak berputar 600 rpm, berapa putaran gir yang digerakkan?',
+            TSM: 'Sebuah sepeda motor memiliki gir depan dengan <strong>14 mata gigi</strong> dan gir belakang dengan <strong>42 mata gigi</strong>. Jika poros gir depan berputar 600 rpm, berapa kecepatan putaran gir belakang?'
+          },
+          options: ['150 rpm', '200 rpm', '300 rpm', '1.800 rpm'],
+          correct: 1
+        },
+
+        // 4. KUANTITATIF (dimIndex: 3)
+        {
+          dimIndex: 3, weight: 15,
+          textByJurusan: {
+            RPL: 'Perhatikan pola kapasitas blok memori/antrean berikut:<br><code>3, 6, 12, 24, 48, ...</code><br>Bilangan berikutnya adalah...',
+            TKJ: 'Perhatikan pola alokasi slot bandwidth berikut:<br><code>3, 6, 12, 24, 48, ...</code><br>Bilangan berikutnya adalah...',
+            TKR: 'Perhatikan pola deret angka pengujian berikut:<br><code>3, 6, 12, 24, 48, ...</code><br>Bilangan berikutnya adalah...',
+            TSM: 'Perhatikan pola deret angka perawatan berkala berikut:<br><code>3, 6, 12, 24, 48, ...</code><br>Bilangan berikutnya adalah...'
+          },
+          options: ['72', '84', '96', '108'],
+          correct: 2
+        },
+        {
+          dimIndex: 3, weight: 18,
+          textByJurusan: {
+            RPL: 'Sebuah penyimpanan server berkapasitas <strong>2.000 GB</strong> terpakai 35%. Berapa sisa ruang kosong yang tersedia?',
+            TKJ: 'Sebuah penyimpanan jaringan berkapasitas <strong>2.000 GB</strong> terpakai 35%. Berapa sisa ruang kosong yang tersedia?',
+            TKR: 'Sebuah tangki cadangan cairan berkapasitas <strong>2.000 ml</strong> terpakai 35%. Berapa sisa volume yang tersedia?',
+            TSM: 'Sebuah kapasitas penyimpanan data diagnostik sebesar <strong>2.000 MB</strong> terpakai 35%. Berapa sisa kapasitas yang masih kosong?'
+          },
+          options: ['650', '1.250', '1.300', '1.350'],
+          correct: 2
+        },
+        {
+          dimIndex: 3, weight: 20,
+          textByJurusan: {
+            RPL: 'Untuk menyelesaikan 4 modul aplikasi dibutuhkan 18 jam kerja. Jika ada 10 modul serupa dengan kecepatan sama, berapa total jam kerja yang dibutuhkan?',
+            TKJ: 'Untuk memasang titik jaringan pada 4 ruangan dibutuhkan 18 meter kabel utama. Jika ada 10 ruangan serupa, berapa total meter kabel yang dibutuhkan?',
+            TKR: 'Sebuah bengkel TKR membutuhkan 18 liter oli mesin untuk menyervis 4 unit mobil. Apabila masuk 10 unit mobil serupa, berapa liter oli yang dibutuhkan?',
+            TSM: 'Untuk menyervis 4 unit sepeda motor dibutuhkan 18 botol cairan perawatan. Jika masuk 10 unit motor serupa, berapa botol yang dibutuhkan?'
+          },
+          options: ['36', '40', '45', '48'],
+          correct: 2
+        },
+        {
+          dimIndex: 3, weight: 22,
+          textByJurusan: {
+            RPL: 'Sebuah paket aplikasi berukuran <strong>4.800 MB</strong> diunggah dengan kecepatan stabil <strong>20 MB/detik</strong>. Berapa menit waktu yang dibutuhkan?',
+            TKJ: 'Sebuah file image sistem berukuran <strong>4.800 MB</strong> ditransfer dengan kecepatan stabil <strong>20 MB/detik</strong>. Berapa menit waktu yang dibutuhkan?',
+            TKR: 'Sebuah proses pemindahan data diagnostik sebesar <strong>4.800 MB</strong> berjalan stabil <strong>20 MB/detik</strong>. Berapa menit waktu yang dibutuhkan?',
+            TSM: 'Sebuah pembaruan data diagnostik sebesar <strong>4.800 MB</strong> diunduh dengan kecepatan stabil <strong>20 MB/detik</strong>. Berapa menit waktu yang dibutuhkan?'
+          },
+          options: ['2 menit', '3 menit', '4 menit', '5 menit'],
+          correct: 2
+        },
+        {
+          dimIndex: 3, weight: 25,
+          text: 'Jika <code>3x + 2y = 26</code> dan <code>x &minus; y = 2</code>, maka nilai dari <code>2x + 3y</code> adalah...',
+          options: ['18', '22', '24', '26'],
+          correct: 2
+        },
+
+        // 5. PENALARAN (dimIndex: 4)
+        {
+          dimIndex: 4, weight: 15,
+          textByJurusan: {
+            RPL: 'Premis 1: Semua aplikasi yang lulus uji keamanan memiliki sertifikat valid.<br>Premis 2: Aplikasi Kasir-WB2 telah lulus uji keamanan.<br>Simpulan yang paling tepat adalah...',
+            TKJ: 'Premis 1: Semua komputer di laboratorium jaringan terhubung ke switch utama.<br>Premis 2: Perangkat PC-07 berada di laboratorium jaringan.<br>Simpulan yang paling tepat adalah...',
+            TKR: 'Premis 1: Semua kendaraan yang lulus uji emisi memenuhi ambang batas gas buang.<br>Premis 2: Mobil X telah lulus uji emisi.<br>Simpulan yang paling tepat adalah...',
+            TSM: 'Premis 1: Semua sepeda motor yang lolos pemeriksaan rem dinyatakan laik jalan.<br>Premis 2: Motor Y telah lolos pemeriksaan rem.<br>Simpulan yang paling tepat adalah...'
+          },
+          options: [
+            'Simpulan sesuai premis: kondisi pada premis kedua memenuhi syarat premis pertama.',
+            'Semua objek yang memenuhi premis pertama pasti berasal dari satu tempat saja.',
+            'Objek pada premis kedua tidak terkait dengan aturan pada premis pertama.',
+            'Premis pertama tidak berlaku untuk pengujian lanjutan.'
+          ],
+          correct: 0
+        },
+        {
+          dimIndex: 4, weight: 18,
+          textByJurusan: {
+            RPL: 'Dalam aturan logika program, peringatan muncul jika <code>(BebanCPU &gt; 90) DAN (CachePenuh == TRUE)</code>. Jika BebanCPU = 95% tetapi CachePenuh = FALSE, maka...',
+            TKJ: 'Dalam aturan monitoring jaringan, alarm aktif jika <code>(Latency &gt; 150) DAN (LinkUtama == DOWN)</code>. Jika Latency = 180 ms tetapi LinkUtama = UP (normal), maka...',
+            TKR: 'Pada sistem peringatan suhu kendaraan, indikator menyala jika <code>(SuhuMesin &gt; 95) DAN (KipasRadiator == MATI)</code>. Jika suhu 98&deg;C dan kipas berputar normal (HIDUP), maka...',
+            TSM: 'Pada sistem pemantauan kendaraan, indikator peringatan menyala jika <code>(Suhu &gt; 95) DAN (Pendingin == MATI)</code>. Jika suhu 98&deg;C dan sistem pendingin aktif (HIDUP), maka...'
+          },
+          options: [
+            'Indikator peringatan menyala terus-menerus.',
+            'Indikator peringatan tidak menyala karena syarat DAN tidak terpenuhi semua.',
+            'Sistem otomatis mematikan seluruh perangkat keras.',
+            'Sensor pembacaan mengalami kerusakan permanen.'
+          ],
+          correct: 1
+        },
+        {
+          dimIndex: 4, weight: 20,
+          textByJurusan: {
+            RPL: 'Pengujian waktu respons 5 endpoint API: P lebih cepat dari Q, tetapi lebih lambat dari R. S lebih cepat dari R, sedangkan T lebih lambat dari Q. Endpoint tercepat ke-2 adalah...',
+            TKJ: 'Pengujian kecepatan transfer 5 jalur: P lebih cepat dari Q, tetapi lebih lambat dari R. S lebih cepat dari R, sedangkan T lebih lambat dari Q. Jalur tercepat ke-2 adalah...',
+            TKR: 'Pengujian akselerasi 5 unit kendaraan uji: P lebih cepat dari Q, tetapi lebih lambat dari R. S lebih cepat dari R, sedangkan T lebih lambat dari Q. Unit tercepat ke-2 adalah...',
+            TSM: 'Pengujian waktu tempuh 5 unit sepeda motor: P lebih cepat dari Q, tetapi lebih lambat dari R. S lebih cepat dari R, sedangkan T lebih lambat dari Q. Motor tercepat ke-2 adalah...'
+          },
+          options: ['Pilihan P', 'Pilihan Q', 'Pilihan R', 'Pilihan S'],
+          correct: 2
+        },
+        {
+          dimIndex: 4, weight: 22,
+          textByJurusan: {
+            RPL: 'Saat pengguna membuka dashboard, frontend mengirim permintaan ke API lalu API mengambil data dari database. Jika frontend menampilkan <em>"Gagal memuat data"</em> sementara API merespons normal (HTTP 200), kemungkinan penyebab paling logis adalah...',
+            TKJ: 'Jika indikator LED pada port switch menyala hijau normal, tetapi seluruh klien tidak dapat mengakses internet, diagnosis paling logis adalah...',
+            TKR: 'Jika starter mesin berputar normal namun mesin tidak kunjung hidup, langkah pemeriksaan awal yang paling logis adalah...',
+            TSM: 'Jika motor starter berputar normal tetapi mesin tidak menyala, pemeriksaan paling logis adalah...'
+          },
+          optionsByJurusan: {
+            RPL: [
+              'Kesalahan pemrosesan respons/parsing data di sisi antarmuka (frontend) atau pemetaan field.',
+              'Kabel listrik gedung sekolah terputus seluruhnya.',
+              'Database tidak pernah menerima koneksi sejak awal pembuatan.',
+              'Layar monitor pengguna rusak secara fisik.'
+            ],
+            TKJ: [
+              'Router utama atau jalur koneksi internet ISP mengalami gangguan.',
+              'Kabel LAN seluruh klien terputus secara bersamaan.',
+              'Switch jaringan tidak memiliki daya listrik sama sekali.',
+              'Semua kartu jaringan klien rusak bersamaan.'
+            ],
+            TKR: [
+              'Memeriksa ketersediaan suplai bahan bakar, pengapian/busi, atau sistem kontrol mesin.',
+              'Mengganti seluruh ban kendaraan sebelum memeriksa mesin.',
+              'Melepas kemudi kendaraan.',
+              'Mengisi ulang air wiper kaca depan.'
+            ],
+            TSM: [
+              'Memeriksa suplai bahan bakar/injektor, percikan api busi, dan kompresi mesin.',
+              'Mengganti spion kiri dan kanan terlebih dahulu.',
+              'Menambah angin ban belakang hingga 60 PSI.',
+              'Melepas standar tengah saat parkir.'
+            ]
+          },
+          correct: 0
+        },
+        {
+          dimIndex: 4, weight: 25,
+          text: 'Aturan deret: Langkah 1 tambah 3, Langkah 2 kali 2, Langkah 3 kurangi 1, lalu berulang dari Langkah 1. Jika nilai awal = <strong>2</strong>, berapa nilai pada <strong>Langkah ke-5</strong>?',
+          options: ['18', '20', '22', '24'],
+          correct: 3
+        },
+
+        // 6. SPASIAL (dimIndex: 5) dengan SVG Visual
+        {
+          dimIndex: 5, weight: 15,
+          textByJurusan: {
+            RPL: 'Perhatikan sketsa tata letak blok UI berikut. Jika blok <strong>diputar 90&deg; searah jarum jam</strong>, posisi titik sudut putih berada di...',
+            TKJ: 'Perhatikan sketsa panel perangkat berikut. Jika panel <strong>diputar 90&deg; searah jarum jam</strong>, posisi titik sudut putih berada di...',
+            TKR: 'Perhatikan komponen plat asimetris berikut. Jika plat <strong>diputar 90&deg; searah jarum jam</strong>, posisi lubang kecil putih berada di...',
+            TSM: 'Perhatikan bracket komponen berikut. Jika bracket <strong>diputar 90&deg; searah jarum jam</strong>, posisi lubang kecil putih berada di...'
+          },
+          visual: '<svg width="160" height="100" viewBox="0 0 160 100" aria-label="Rotasi bidang 90 derajat">' +
+            '<rect x="45" y="14" width="70" height="70" rx="6" fill="#0284c7" stroke="#0f172a" stroke-width="2"/>' +
+            '<circle cx="60" cy="29" r="6" fill="#ffffff"/>' +
+            '<text x="80" y="96" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">Posisi Awal (Kiri Atas)</text>' +
+            '</svg>',
+          options: ['Kanan atas', 'Kanan bawah', 'Kiri bawah', 'Tetap di kiri atas'],
+          correct: 0
+        },
+        {
+          dimIndex: 5, weight: 18,
+          text: 'Perhatikan jaring-jaring kubus berikut. Jika sisi bertanda <strong>B</strong> dijadikan <strong>alas bawah</strong>, sisi manakah yang menjadi <strong>tutup atas</strong>?',
+          visual: '<svg width="210" height="118" viewBox="0 0 210 118" aria-label="Jaring-jaring kubus">' +
+            '<rect x="70" y="8" width="32" height="32" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/><text x="86" y="29" text-anchor="middle" font-weight="bold">A</text>' +
+            '<rect x="38" y="40" width="32" height="32" fill="#f8fafc" stroke="#0284c7" stroke-width="2"/><text x="54" y="61" text-anchor="middle" font-weight="bold">C</text>' +
+            '<rect x="70" y="40" width="32" height="32" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="86" y="61" text-anchor="middle" font-weight="bold">B</text>' +
+            '<rect x="102" y="40" width="32" height="32" fill="#f8fafc" stroke="#0284c7" stroke-width="2"/><text x="118" y="61" text-anchor="middle" font-weight="bold">D</text>' +
+            '<rect x="134" y="40" width="32" height="32" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="150" y="61" text-anchor="middle" font-weight="bold">E</text>' +
+            '<rect x="70" y="72" width="32" height="32" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/><text x="86" y="93" text-anchor="middle" font-weight="bold">F</text>' +
+            '</svg>',
+          options: ['Sisi A', 'Sisi D', 'Sisi E', 'Sisi F'],
+          correct: 2
+        },
+        {
+          dimIndex: 5, weight: 20,
+          text: 'Perhatikan susunan blok isometrik berikut. Berapa jumlah total kubus satuan pembentuk struktur tersebut?',
+          visual: '<svg width="180" height="112" viewBox="0 0 180 112" aria-label="Susunan kubus isometrik">' +
+            '<g stroke="#0f172a" stroke-width="1.5">' +
+            '<polygon points="50,35 75,22 100,35 75,48" fill="#bae6fd"/>' +
+            '<polygon points="75,22 100,9 125,22 100,35" fill="#bae6fd"/>' +
+            '<polygon points="50,35 75,48 75,78 50,65" fill="#38bdf8"/>' +
+            '<polygon points="75,48 100,35 100,65 75,78" fill="#0284c7"/>' +
+            '<polygon points="100,35 125,22 125,52 100,65" fill="#0284c7"/>' +
+            '<polygon points="75,48 100,35 125,48 100,61" fill="#e0f2fe"/>' +
+            '<polygon points="100,35 125,22 150,35 125,48" fill="#e0f2fe"/>' +
+            '<polygon points="75,48 100,61 100,91 75,78" fill="#7dd3fc"/>' +
+            '<polygon points="100,61 125,48 125,78 100,91" fill="#0369a1"/>' +
+            '<polygon points="125,48 150,35 150,65 125,78" fill="#0369a1"/>' +
+            '</g></svg>',
+          options: ['5 kubus satuan', '6 kubus satuan', '7 kubus satuan', '8 kubus satuan'],
+          correct: 1
+        },
+        {
+          dimIndex: 5, weight: 22,
+          text: 'Sebuah silinder/tabung berlubang di tengah dilihat dari <strong>tampak atas</strong> tegak lurus sumbunya. Bentuk visual dua dimensi yang tampak adalah...',
+          options: [
+            'Dua lingkaran sepusat (konsentris)',
+            'Persegi panjang dengan garis putus-putus di tengah',
+            'Segitiga sama kaki',
+            'Satu lingkaran penuh tanpa lubang dalam'
+          ],
+          correct: 0
+        },
+        {
+          dimIndex: 5, weight: 25,
+          textByJurusan: {
+            RPL: 'Jika <strong>5 layanan/node</strong> saling terhubung langsung satu sama lain (<em>point-to-point</em> penuh tanpa perantara pusat), berapa jumlah total jalur koneksi langsung yang terbentuk?',
+            TKJ: 'Pada topologi jaringan <strong>Mesh Penuh (Full Mesh)</strong> yang menghubungkan <strong>5 unit router</strong> secara langsung satu sama lain tanpa switch, berapa jumlah total kabel penghubung?',
+            TKR: 'Jika <strong>5 titik sensor</strong> saling dihubungkan langsung satu sama lain secara pasangan unik (tanpa hub pusat), berapa jumlah total jalur penghubung yang terbentuk?',
+            TSM: 'Jika <strong>5 titik pemeriksaan</strong> dihubungkan secara pasangan unik satu sama lain (tanpa titik pusat), berapa jumlah total garis penghubung unik yang terbentuk?'
+          },
+          options: ['5 jalur/kabel', '8 jalur/kabel', '10 jalur/kabel', '12 jalur/kabel'],
+          correct: 2
+        },
+
+        // 7. VERBAL (dimIndex: 6)
+        {
+          dimIndex: 6, weight: 15,
+          textByJurusan: {
+            RPL: 'Pilih pasangan yang memiliki hubungan analogi paling serupa dengan:<br><strong>COMPILER : KODE PROGRAM</strong>',
+            TKJ: 'Pilih pasangan yang memiliki hubungan analogi paling serupa dengan:<br><strong>ROUTER : PAKET DATA</strong>',
+            TKR: 'Pilih pasangan yang memiliki hubungan analogi paling serupa dengan:<br><strong>INJEKTOR : BAHAN BAKAR</strong>',
+            TSM: 'Pilih pasangan yang memiliki hubungan analogi paling serupa dengan:<br><strong>INJEKTOR : BAHAN BAKAR</strong>'
+          },
+          options: [
+            'Karburator : Bahan Bakar',
+            'Obeng : Sekrup',
+            'Monitor : Kabel',
+            'Keyboard : Layar'
+          ],
+          correct: 0
+        },
+        {
+          dimIndex: 6, weight: 18,
+          textByJurusan: {
+            RPL: 'Manakah istilah berikut yang <strong>TIDAK</strong> termasuk dalam kelompok komponen perangkat keras fisik?',
+            TKJ: 'Manakah istilah berikut yang <strong>TIDAK</strong> termasuk dalam kelompok perangkat keras jaringan?',
+            TKR: 'Manakah istilah berikut yang <strong>TIDAK</strong> termasuk dalam kelompok komponen sistem rem kendaraan?',
+            TSM: 'Manakah istilah berikut yang <strong>TIDAK</strong> termasuk dalam kelompok komponen sistem transmisi/gerak sepeda motor?'
+          },
+          optionsByJurusan: {
+            RPL: ['Processor (CPU)', 'RAM', 'Solid State Drive', 'Algorithm'],
+            TKJ: ['Router', 'Switch', 'Access Point', 'Subnet Mask'],
+            TKR: ['Kampas rem', 'Cakram', 'Kaliper', 'Busi pengapian'],
+            TSM: ['V-Belt', 'Roller CVT', 'Gir rantai', 'Firewall']
+          },
+          correct: 3
+        },
+        {
+          dimIndex: 6, weight: 20,
+          textByJurusan: {
+            RPL: 'Sinonim yang paling tepat untuk istilah teknis <strong>VALIDASI</strong> adalah...',
+            TKJ: 'Sinonim yang paling tepat untuk istilah teknis <strong>REDUNDANSI</strong> adalah...',
+            TKR: 'Sinonim yang paling tepat untuk istilah teknis <strong>KALIBRASI</strong> adalah...',
+            TSM: 'Sinonim yang paling tepat untuk istilah teknis <strong>PRESISI</strong> adalah...'
+          },
+          optionsByJurusan: {
+            RPL: ['Pengesahan/pemeriksaan kebenaran data', 'Penghapusan permanen', 'Penggandaan layar', 'Penyembunyian kode'],
+            TKJ: ['Cadangan/duplikasi jalur agar tetap berjalan', 'Pemutusan jaringan', 'Penurunan kecepatan', 'Penghapusan alamat IP'],
+            TKR: ['Peneraan ketepatan ukur', 'Pembongkaran total', 'Penggantian suku cadang', 'Penghapusan data'],
+            TSM: ['Ketepatan/ketelitian ukuran', 'Kelambatan gerak', 'Keausan komponen', 'Kebocoran pelumas']
+          },
+          correct: 0
+        },
+        {
+          dimIndex: 6, weight: 22,
+          text: 'Antonim yang paling tepat untuk kata <strong>STATIS</strong> dalam konteks sistem maupun pemrosesan adalah...',
+          options: ['Stabil', 'Dinamis', 'Konstan', 'Pasif'],
+          correct: 1
+        },
+        {
+          dimIndex: 6, weight: 25,
+          textByJurusan: {
+            RPL: 'Analogi konseptual: <strong>DEBUGGING : PERBAIKAN BUG</strong> berhubungan serupa dengan...',
+            TKJ: 'Analogi konseptual: <strong>TROUBLESHOOTING : PERBAIKAN GANGGUAN</strong> berhubungan serupa dengan...',
+            TKR: 'Analogi konseptual: <strong>DIAGNOSIS : PERBAIKAN</strong> berhubungan serupa dengan...',
+            TSM: 'Analogi konseptual: <strong>DIAGNOSIS : PERBAIKAN</strong> berhubungan serupa dengan...'
+          },
+          options: [
+            'Analisis Kebutuhan : Pengembangan Solusi',
+            'Pengemasan : Pengiriman',
+            'Bahan Bakar : Pembakaran',
+            'Roda : Aspal'
+          ],
+          correct: 0
+        }
+      ];
+
+      /* =====================================================================
+         5. INVENTORI MINAT KEJURUAN (16 BUTIR: 4 PER JURUSAN)
+         ===================================================================== */
+      var INTEREST_BANK = [
+        { id: 'M1', jurusan: 'RPL', text: 'Menulis kode program (coding) menggunakan bahasa pemrograman web, mobile, atau aplikasi.' },
+        { id: 'M2', jurusan: 'RPL', text: 'Merancang struktur basis data (database), menyusun alur logika algoritma, dan memperbaiki bug.' },
+        { id: 'M3', jurusan: 'RPL', text: 'Membangun antarmuka website, sistem informasi sekolah, atau aplikasi berbasis mobile.' },
+        { id: 'M4', jurusan: 'RPL', text: 'Berkarier sebagai Software Developer, Web Programmer, UI/UX Designer, atau pengembang aplikasi.' },
+
+        { id: 'M5', jurusan: 'TKJ', text: 'Merakit komputer PC, mendiagnosis kerusakan perangkat keras, dan instalasi sistem operasi.' },
+        { id: 'M6', jurusan: 'TKJ', text: 'Merancang topologi jaringan LAN/Wi-Fi, crimping kabel UTP, serta instalasi titik akses.' },
+        { id: 'M7', jurusan: 'TKJ', text: 'Mengonfigurasi router, manajemen bandwidth, keamanan jaringan, dan administrasi server.' },
+        { id: 'M8', jurusan: 'TKJ', text: 'Berkarier sebagai Network Engineer, teknisi infrastruktur jaringan, atau administrator sistem IT.' },
+
+        { id: 'M9', jurusan: 'TKR', text: 'Membongkar, memeriksa, dan merakit komponen mesin mobil (piston, katup, sistem pendingin).' },
+        { id: 'M10', jurusan: 'TKR', text: 'Mendiagnosis kerusakan sistem kelistrikan bodi, AC mobil, dan sistem injeksi elektronik (EFI).' },
+        { id: 'M11', jurusan: 'TKR', text: 'Melakukan penyetelan sasis, sistem rem hidrolik, suspensi, dan perawatan berkala mobil.' },
+        { id: 'M12', jurusan: 'TKR', text: 'Bekerja sebagai teknisi profesional di bengkel resmi otomotif roda empat atau industri mobil.' },
+
+        { id: 'M13', jurusan: 'TSM', text: 'Melakukan tune-up, servis berkala, dan penyetelan mesin sepeda motor 4-tak maupun matic (CVT).' },
+        { id: 'M14', jurusan: 'TSM', text: 'Memperbaiki sistem bahan bakar injeksi dan kelistrikan pengapian sepeda motor.' },
+        { id: 'M15', jurusan: 'TSM', text: 'Merakit, menyetel performa, atau merawat komponen rangka, rantai, dan pengereman motor.' },
+        { id: 'M16', jurusan: 'TSM', text: 'Mengelola usaha bengkel mandiri atau menjadi mekanik di bengkel resmi sepeda motor.' }
+      ];
+
+      var INTEREST_OPTIONS = [
+        'Sangat Tidak Tertarik',
+        'Kurang Tertarik',
+        'Tertarik',
+        'Sangat Tertarik'
+      ];
+
+      /* =====================================================================
+         6. STATE APLIKASI SISWA
+         ===================================================================== */
+      var state = {
+        stage: 1, // 1: Identitas, 2: Ujian, 3: Hasil Terkunci
+        locked: false,
+        mode: 'quick', // 'quick' (21+8=29) | 'full' (35+16=51)
+        student: {
+          nama: '',
+          nisn: '',
+          kelas: '',
+          jurusan: 'RPL',
+          tanggal: ''
+        },
+        items: [], // Daftar soal gabungan (Bakat + Minat)
+        answers: [], // Indeks pilihan siswa (null jika belum dijawab)
+        currentIdx: 0,
+        elapsedSeconds: 0,
+        timerId: null,
+        result: null
+      };
+
+      /* =====================================================================
+         7. PEMBENTUKAN PAKET SOAL SESUAI JURUSAN & MODE
+         ===================================================================== */
+      function buildExamItems(jurusan, mode) {
+        var jur = JURUSAN_INFO[jurusan] ? jurusan : 'RPL';
+        var perDimLimit = mode === 'full' ? 5 : 3;
+        var built = [];
+
+        // Bagian A: 7 Dimensi Bakat BP3
+        for (var d = 0; d < DIMENSIONS.length; d++) {
+          var dimQuestions = [];
+          for (var i = 0; i < BAKAT_BANK.length; i++) {
+            if (BAKAT_BANK[i].dimIndex === d) {
+              dimQuestions.push(BAKAT_BANK[i]);
+            }
+          }
+          var selectedDimQ = dimQuestions.slice(0, perDimLimit);
+          for (var j = 0; j < selectedDimQ.length; j++) {
+            var q = selectedDimQ[j];
+            var promptText = typeof q.text === 'string'
+              ? q.text
+              : ((q.textByJurusan && (q.textByJurusan[jur] || q.textByJurusan.RPL)) || '');
+            var opts = Array.isArray(q.options)
+              ? q.options.slice()
+              : ((q.optionsByJurusan && (q.optionsByJurusan[jur] || q.optionsByJurusan.RPL)) || []).slice();
+            var correctIdx = (q.correctByJurusan && typeof q.correctByJurusan[jur] === 'number')
+              ? q.correctByJurusan[jur]
+              : (typeof q.correct === 'number' ? q.correct : 0);
+
+            built.push({
+              type: 'bakat',
+              dimIndex: d,
+              badge: (d + 1) + '. ' + DIMENSIONS[d].name + ' (' + jur + ')',
+              weight: q.weight || 15,
+              visual: q.visual || '',
+              prompt: promptText,
+              options: opts,
+              correct: correctIdx
+            });
+          }
+        }
+
+        // Bagian B: Inventori Minat Kejuruan
+        var interestList = [];
+        if (mode === 'full') {
+          interestList = INTEREST_BANK.slice();
+        } else {
+          // Mode Standar HP: 3 butir jurusan pilihan siswa + masing-masing 1-2 butir dari jurusan lain (total 8)
+          var primaryItems = INTEREST_BANK.filter(function (it) { return it.jurusan === jur; }).slice(0, 3);
+          var otherCodes = ['RPL', 'TKJ', 'TKR', 'TSM'].filter(function (c) { return c !== jur; });
+          var secondaryItems = [];
+          for (var k = 0; k < otherCodes.length; k++) {
+            var found = INTEREST_BANK.filter(function (it) { return it.jurusan === otherCodes[k]; });
+            if (found[0]) secondaryItems.push(found[0]);
+            if (k === 0 && found[1]) secondaryItems.push(found[1]);
+          }
+          interestList = primaryItems.concat(secondaryItems.slice(0, 5));
+        }
+
+        // Urutkan agar butir jurusan pilihan tampil lebih awal pada bagian minat
+        interestList.sort(function (a, b) {
+          var aPri = a.jurusan === jur ? 0 : 1;
+          var bPri = b.jurusan === jur ? 0 : 1;
+          return aPri - bPri;
+        });
+
+        for (var m = 0; m < interestList.length; m++) {
+          var item = interestList[m];
+          built.push({
+            type: 'minat',
+            jurusan: item.jurusan,
+            badge: 'Inventori Minat Kejuruan',
+            visual: '',
+            prompt: 'Seberapa tertarik Anda melakukan aktivitas berikut?<br><strong>"' + item.text + '"</strong>',
+            options: INTEREST_OPTIONS.slice()
+          });
+        }
+
+        return built;
+      }
+
+      /* =====================================================================
+         8. PERSISTENSI SESI & UTILITAS UI
+         ===================================================================== */
+      function saveSession() {
+        try {
+          var payload = {
+            stage: state.stage,
+            locked: state.locked,
+            mode: state.mode,
+            student: state.student,
+            items: state.items,
+            answers: state.answers,
+            currentIdx: state.currentIdx,
+            elapsedSeconds: state.elapsedSeconds,
+            result: state.result
+          };
+          safeSet(STORAGE_KEY, JSON.stringify(payload));
+        } catch (e) {}
+      }
+
+      function restoreSession() {
+        try {
+          var raw = safeGet(STORAGE_KEY);
+          if (!raw) return false;
+          var parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object') return false;
+
+          if (parsed.locked && parsed.result && parsed.student) {
+            state.stage = 3;
+            state.locked = true;
+            state.mode = parsed.mode || 'quick';
+            state.student = parsed.student;
+            state.result = parsed.result;
+            return true;
+          }
+
+          if (parsed.stage === 2 && Array.isArray(parsed.items) && parsed.items.length > 0 && !parsed.locked) {
+            state.stage = 2;
+            state.locked = false;
+            state.mode = parsed.mode || 'quick';
+            state.student = parsed.student || state.student;
+            state.items = parsed.items;
+            state.answers = Array.isArray(parsed.answers) && parsed.answers.length === parsed.items.length
+              ? parsed.answers
+              : new Array(parsed.items.length).fill(null);
+            state.currentIdx = Math.min(Math.max(0, Number(parsed.currentIdx) || 0), parsed.items.length - 1);
+            state.elapsedSeconds = Number(parsed.elapsedSeconds) || 0;
+            return true;
+          }
+        } catch (e) {}
+        return false;
+      }
+
+      var toastTimer = null;
+      function showToast(msg) {
+        var el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.add('hidden');
+        }, 3000);
+      }
+
+      function formatTimer(sec) {
+        var m = String(Math.floor(sec / 60)).padStart(2, '0');
+        var s = String(sec % 60).padStart(2, '0');
+        return m + ':' + s;
+      }
+
+      function formatIndoDate(isoStr) {
+        var months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+        if (!isoStr) return '-';
+        var parts = String(isoStr).split('-');
+        if (parts.length !== 3) return isoStr;
+        var day = parseInt(parts[2], 10) || 1;
+        var mon = months[(parseInt(parts[1], 10) || 1) - 1] || 'November';
+        return day + ' ' + mon + ' ' + parts[0];
+      }
+
+      function startTimer() {
+        stopTimer();
+        var timerEl = document.getElementById('exam-timer');
+        if (timerEl) timerEl.textContent = formatTimer(state.elapsedSeconds);
+        state.timerId = setInterval(function () {
+          state.elapsedSeconds += 1;
+          if (timerEl) timerEl.textContent = formatTimer(state.elapsedSeconds);
+          if (state.elapsedSeconds % 5 === 0) saveSession();
+        }, 1000);
+      }
+
+      function stopTimer() {
+        if (state.timerId) {
+          clearInterval(state.timerId);
+          state.timerId = null;
+        }
+      }
+
+      /* =====================================================================
+         9. PERPINDAHAN TAHAP (1 -> 2 -> 3)
+         ===================================================================== */
+      function setStage(stageNum) {
+        state.stage = stageNum;
+        var s1 = document.getElementById('stage-1');
+        var s2 = document.getElementById('stage-2');
+        var s3 = document.getElementById('stage-3');
+        var mainEl = document.getElementById('main-container');
+
+        if (s1) s1.classList.toggle('hidden', stageNum !== 1);
+        if (s2) s2.classList.toggle('hidden', stageNum !== 2);
+        if (s3) s3.classList.toggle('hidden', stageNum !== 3);
+        if (mainEl) mainEl.classList.toggle('exam-active', stageNum === 2);
+
+        for (var i = 1; i <= 3; i++) {
+          var pill = document.getElementById('step-' + i + '-pill');
+          if (!pill) continue;
+          pill.classList.remove('active', 'done');
+          if (i < stageNum) pill.classList.add('done');
+          else if (i === stageNum) pill.classList.add('active');
+        }
+
+        if (stageNum === 2) {
+          renderExamHeader();
+          renderCurrentQuestion();
+          startTimer();
+        } else {
+          stopTimer();
+        }
+
+        if (stageNum === 3) {
+          renderResultReport();
+        }
+
+        try {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (e) {}
+      }
+
+      /* =====================================================================
+         10. TAHAP 1: VALIDASI IDENTITAS & MULAI UJIAN
+         ===================================================================== */
+      function updateJurusanPreview() {
+        var sel = document.getElementById('inp-jurusan');
+        var code = sel && JURUSAN_INFO[sel.value] ? sel.value : 'RPL';
+        var info = JURUSAN_INFO[code];
+        var titleEl = document.getElementById('jurusan-preview-title');
+        var descEl = document.getElementById('jurusan-preview-desc');
+        if (titleEl) titleEl.textContent = code + ' — ' + info.name;
+        if (descEl) descEl.textContent = info.preview;
+      }
+
+      function selectMode(mode) {
+        state.mode = mode === 'full' ? 'full' : 'quick';
+        var btnQuick = document.getElementById('mode-quick');
+        var btnFull = document.getElementById('mode-full');
+        var startBtn = document.getElementById('btn-start-exam');
+
+        if (btnQuick) {
+          btnQuick.classList.toggle('selected', state.mode === 'quick');
+          btnQuick.setAttribute('aria-pressed', String(state.mode === 'quick'));
+        }
+        if (btnFull) {
+          btnFull.classList.toggle('selected', state.mode === 'full');
+          btnFull.setAttribute('aria-pressed', String(state.mode === 'full'));
+        }
+        if (startBtn) {
+          var countLabel = state.mode === 'full' ? '51 Butir' : '29 Butir';
+          startBtn.querySelector('span').textContent = 'Mulai Mengerjakan Tes (' + countLabel + ')';
+        }
+      }
+
+      function handleStartForm(e) {
+        e.preventDefault();
+        var namaInput = document.getElementById('inp-nama');
+        var nisnInput = document.getElementById('inp-nisn');
+        var kelasInput = document.getElementById('inp-kelas');
+        var jurusanInput = document.getElementById('inp-jurusan');
+
+        var nama = (namaInput ? namaInput.value : '').trim().toUpperCase();
+        var nisn = (nisnInput ? nisnInput.value : '').replace(/\D/g, '');
+        var kelas = (kelasInput ? kelasInput.value : '').trim().toUpperCase();
+        var jurusan = jurusanInput && JURUSAN_INFO[jurusanInput.value] ? jurusanInput.value : 'RPL';
+
+        if (nisnInput) nisnInput.value = nisn;
+
+        var errNama = document.getElementById('err-nama');
+        var errNisn = document.getElementById('err-nisn');
+        var errKelas = document.getElementById('err-kelas');
+
+        var valid = true;
+        if (!nama || nama.length < 2) {
+          if (errNama) errNama.classList.remove('hidden');
+          valid = false;
+        } else if (errNama) {
+          errNama.classList.add('hidden');
+        }
+
+        if (!/^\d{10}$/.test(nisn)) {
+          if (errNisn) errNisn.classList.remove('hidden');
+          valid = false;
+        } else if (errNisn) {
+          errNisn.classList.add('hidden');
+        }
+
+        if (!kelas || kelas.length < 2) {
+          if (errKelas) errKelas.classList.remove('hidden');
+          valid = false;
+        } else if (errKelas) {
+          errKelas.classList.add('hidden');
+        }
+
+        if (!valid) {
+          showToast('Periksa kembali Nama, NISN (10 digit), dan Kelas Anda.');
+          return;
+        }
+
+        var todayIso = new Date().toISOString().split('T')[0];
+        state.student = {
+          nama: nama,
+          nisn: nisn,
+          kelas: kelas,
+          jurusan: jurusan,
+          tanggal: todayIso
+        };
+        state.locked = false;
+        state.items = buildExamItems(jurusan, state.mode);
+        state.answers = new Array(state.items.length).fill(null);
+        state.currentIdx = 0;
+        state.elapsedSeconds = 0;
+        state.result = null;
+
+        saveSession();
+        setStage(2);
+      }
+
+      /* =====================================================================
+         11. TAHAP 2: RUANG UJIAN SISWA (TANPA BOCORAN KUNCI/BENAR-SALAH)
+         ===================================================================== */
+      function renderExamHeader() {
+        var chip = document.getElementById('exam-student-chip');
+        if (chip) {
+          chip.textContent = state.student.nama + ' • ' + state.student.kelas + ' (' + state.student.jurusan + ')';
+        }
+        updateExamProgress();
+      }
+
+      function updateExamProgress() {
+        var total = state.items.length;
+        var answered = 0;
+        for (var i = 0; i < state.answers.length; i++) {
+          if (state.answers[i] !== null) answered++;
+        }
+        var pill = document.getElementById('exam-answered-pill');
+        var fill = document.getElementById('exam-progress-fill');
+        if (pill) pill.textContent = 'Terjawab: ' + answered + '/' + total;
+        if (fill) fill.style.width = (total > 0 ? Math.round((answered / total) * 100) : 0) + '%';
+      }
+
+      function renderCurrentQuestion() {
+        if (state.locked || !state.items.length) return;
+        var idx = state.currentIdx;
+        var total = state.items.length;
+        var item = state.items[idx];
+        if (!item) return;
+
+        var dimBadge = document.getElementById('q-dim-badge');
+        var posLabel = document.getElementById('q-pos-label');
+        var visualBox = document.getElementById('q-visual-box');
+        var promptEl = document.getElementById('q-prompt');
+        var optionsEl = document.getElementById('q-options');
+
+        if (dimBadge) {
+          dimBadge.textContent = item.badge;
+          dimBadge.classList.toggle('interest', item.type === 'minat');
+        }
+        if (posLabel) {
+          posLabel.textContent = 'Soal ' + (idx + 1) + ' dari ' + total;
+        }
+        if (visualBox) {
+          if (item.visual) {
+            visualBox.innerHTML = item.visual;
+            visualBox.classList.remove('hidden');
+          } else {
+            visualBox.innerHTML = '';
+            visualBox.classList.add('hidden');
+          }
+        }
+        if (promptEl) {
+          promptEl.innerHTML = item.prompt;
+        }
+
+        var letters = ['A', 'B', 'C', 'D', 'E'];
+        var selectedOpt = state.answers[idx];
+        if (optionsEl) {
+          optionsEl.innerHTML = item.options.map(function (optText, oIdx) {
+            var isSelected = selectedOpt === oIdx;
+            var marker = item.type === 'minat' ? String(oIdx + 1) : (letters[oIdx] || String(oIdx + 1));
+            return '<button type="button" class="option-btn' + (isSelected ? ' selected' : '') + '" data-opt-idx="' + oIdx + '" role="radio" aria-checked="' + isSelected + '">' +
+              '<span class="option-letter">' + marker + '</span>' +
+              '<span class="option-text">' + optText + '</span>' +
+              '</button>';
+          }).join('');
+        }
+
+        var prevBtn = document.getElementById('btn-prev-q');
+        var nextBtn = document.getElementById('btn-next-q');
+        var finishBtn = document.getElementById('btn-finish-q');
+        var bottomInd = document.getElementById('bottom-q-indicator');
+
+        if (prevBtn) prevBtn.disabled = idx <= 0;
+        if (bottomInd) bottomInd.textContent = (idx + 1) + ' / ' + total;
+
+        var isLast = idx >= total - 1;
+        if (nextBtn) nextBtn.classList.toggle('hidden', isLast);
+        if (finishBtn) finishBtn.classList.toggle('hidden', !isLast);
+
+        updateExamProgress();
+      }
+
+      function chooseOption(optIdx) {
+        if (state.locked) return;
+        state.answers[state.currentIdx] = optIdx;
+        saveSession();
+        renderCurrentQuestion();
+      }
+
+      function renderDrawerGrid() {
+        var grid = document.getElementById('drawer-num-grid');
+        if (!grid) return;
+        grid.innerHTML = state.items.map(function (_, idx) {
+          var isAnswered = state.answers[idx] !== null;
+          var isCurrent = idx === state.currentIdx;
+          var cls = 'num-btn' + (isAnswered ? ' answered' : '') + (isCurrent ? ' current' : '');
+          return '<button type="button" class="' + cls + '" data-jump-idx="' + idx + '">' + (idx + 1) + '</button>';
+        }).join('');
+      }
+
+      function openConfirmFinish() {
+        if (state.locked) return;
+        var total = state.items.length;
+        var answered = 0;
+        for (var i = 0; i < state.answers.length; i++) {
+          if (state.answers[i] !== null) answered++;
+        }
+        var unanswered = total - answered;
+        var textEl = document.getElementById('confirm-summary-text');
+        if (textEl) {
+          if (unanswered > 0) {
+            textEl.innerHTML = 'Anda telah menjawab <strong>' + answered + ' dari ' + total + ' soal</strong> (masih ada <strong>' + unanswered + ' soal belum dijawab</strong>). Setelah dikunci, jawaban tidak dapat diubah lagi. Lanjutkan mengunci jawaban?';
+          } else {
+            textEl.innerHTML = 'Seluruh <strong>' + total + ' soal</strong> telah dijawab. Setelah dikunci, jawaban tidak dapat diubah lagi dan Kartu Hasil Pemetaan Bakat akan ditampilkan.';
+          }
+        }
+        var modal = document.getElementById('confirm-modal');
+        if (modal) modal.classList.remove('hidden');
+      }
+
+      /* =====================================================================
+         12. KALKULASI SKOR BP3 & PEMETAAN 4 JURUSAN SAAT JAWABAN DIKUNCI
+         ===================================================================== */
+      function lockAndCalculateResult() {
+        if (state.locked) return;
+        state.locked = true;
+        stopTimer();
+
+        // Hitung skor 7 dimensi BP3 (skala 10 - 95)
+        var dimEarned = [0, 0, 0, 0, 0, 0, 0];
+        var dimTotal = [0, 0, 0, 0, 0, 0, 0];
+
+        // Hitung minat per jurusan (skala 10 - 100)
+        var minatSum = { RPL: 0, TKJ: 0, TKR: 0, TSM: 0 };
+        var minatCount = { RPL: 0, TKJ: 0, TKR: 0, TSM: 0 };
+
+        for (var i = 0; i < state.items.length; i++) {
+          var item = state.items[i];
+          var ans = state.answers[i];
+
+          if (item.type === 'bakat') {
+            var d = item.dimIndex;
+            var w = item.weight || 15;
+            dimTotal[d] += w;
+            if (ans !== null && ans === item.correct) {
+              dimEarned[d] += w;
+            }
+          } else if (item.type === 'minat') {
+            var jCode = item.jurusan;
+            if (Object.prototype.hasOwnProperty.call(minatSum, jCode)) {
+              // Opsi 0..3 -> skor 1..4 (jika kosong dihitung netral rendah 1.5)
+              var val = ans !== null ? (ans + 1) : 1.5;
+              minatSum[jCode] += val;
+              minatCount[jCode] += 1;
+            }
+          }
+        }
+
+        var bakatScores = {};
+        for (var idx = 0; idx < DIMENSIONS.length; idx++) {
+          var ratio = dimTotal[idx] > 0 ? (dimEarned[idx] / dimTotal[idx]) : 0;
+          var scaled = Math.round(10 + ratio * 82);
+          bakatScores[DIMENSIONS[idx].id] = Math.max(10, Math.min(95, scaled));
+        }
+
+        var minatScores = {};
+        var jurCodes = ['RPL', 'TKJ', 'TKR', 'TSM'];
+        for (var k = 0; k < jurCodes.length; k++) {
+          var code = jurCodes[k];
+          var cnt = minatCount[code];
+          if (cnt > 0) {
+            var minS = cnt * 1;
+            var maxS = cnt * 4;
+            var pct = Math.round(((minatSum[code] - minS) / (maxS - minS)) * 100);
+            minatScores[code] = Math.max(10, Math.min(100, pct));
+          } else {
+            minatScores[code] = 50;
+          }
+        }
+
+        // Hitung kecocokan 4 jurusan (70% Bakat BP3 + 30% Minat)
+        var jurusanRanking = jurCodes.map(function (code) {
+          var cfg = JURUSAN_INFO[code];
+          var weightedBakat = 0;
+          var dimKeys = Object.keys(cfg.weights);
+          for (var wIdx = 0; wIdx < dimKeys.length; wIdx++) {
+            var dKey = dimKeys[wIdx];
+            weightedBakat += (bakatScores[dKey] || 10) * cfg.weights[dKey];
+          }
+          var bakatPct = Math.max(10, Math.min(100, Math.round((weightedBakat / 85) * 100)));
+          var minatPct = minatScores[code];
+          var matchPct = Math.max(10, Math.min(99, Math.round(bakatPct * 0.70 + minatPct * 0.30)));
+
+          return {
+            code: code,
+            name: cfg.name,
+            tagline: cfg.tagline,
+            careers: cfg.careers,
+            bakatPct: bakatPct,
+            minatPct: minatPct,
+            matchPct: matchPct
+          };
+        }).sort(function (a, b) {
+          return b.matchPct - a.matchPct;
+        });
+
+        state.result = {
+          bakatScores: bakatScores,
+          minatScores: minatScores,
+          jurusanRanking: jurusanRanking,
+          durationFormatted: formatTimer(state.elapsedSeconds)
+        };
+
+        saveSession();
+        setStage(3);
+        showToast('Jawaban berhasil dikunci. Berikut hasil pemetaan bakat Anda.');
+      }
+
+      /* =====================================================================
+         13. TAHAP 3: RENDER KARTU HASIL & UNDUH RINGKASAN
+         ===================================================================== */
+      function getCategory(score) {
+        if (score >= 65) return { key: 'baik', label: 'Baik' };
+        if (score >= 40) return { key: 'sedang', label: 'Sedang' };
+        return { key: 'kurang', label: 'Kurang' };
+      }
+
+      function renderResultReport() {
+        if (!state.result) return;
+        var st = state.student;
+        var res = state.result;
+
+        document.getElementById('rep-nama').textContent = st.nama || '-';
+        document.getElementById('rep-nisn').textContent = st.nisn || '-';
+        document.getElementById('rep-kelas').textContent = st.kelas || '-';
+        document.getElementById('rep-jurusan').textContent = st.jurusan + ' (' + (JURUSAN_INFO[st.jurusan] ? JURUSAN_INFO[st.jurusan].name : '') + ')';
+        document.getElementById('rep-tanggal').textContent = formatIndoDate(st.tanggal) + ' (' + res.durationFormatted + ')';
+        document.getElementById('rep-year').textContent = (st.tanggal || '2026').split('-')[0];
+
+        // Urutkan 7 dimensi dari skor tertinggi ke terendah
+        var rankedDims = DIMENSIONS.map(function (dim, idx) {
+          return {
+            id: dim.id,
+            name: dim.name,
+            shortName: dim.shortName,
+            desc: dim.desc,
+            originalIdx: idx,
+            score: res.bakatScores[dim.id] || 10
+          };
+        }).sort(function (a, b) {
+          return b.score !== a.score ? b.score - a.score : a.originalIdx - b.originalIdx;
+        });
+
+        // 3 Bakat Terbaik
+        var top3El = document.getElementById('rep-top3-grid');
+        if (top3El) {
+          top3El.innerHTML = rankedDims.slice(0, 3).map(function (item, idx) {
+            var cat = getCategory(item.score);
+            return '<div class="top3-card rank-' + (idx + 1) + '">' +
+              '<div style="display:flex; align-items:center; gap:10px; min-width:0;">' +
+              '<span class="rank-num">' + (idx + 1) + '</span>' +
+              '<div style="min-width:0;">' +
+              '<div style="font-size:10px; text-transform:uppercase; opacity:0.85; font-weight:700;">Bakat Terbaik &bull; ' + cat.label + '</div>' +
+              '<div style="font-size:13.5px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + item.shortName + '</div>' +
+              '</div></div>' +
+              '<span class="top3-score">' + item.score + '</span>' +
+              '</div>';
+          }).join('');
+        }
+
+        // 7 Dimensi Kemampuan
+        var dimListEl = document.getElementById('rep-dimensions-list');
+        if (dimListEl) {
+          dimListEl.innerHTML = rankedDims.map(function (item) {
+            var cat = getCategory(item.score);
+            return '<div class="dim-card ' + cat.key + '">' +
+              '<div class="dim-card-head">' +
+              '<div><span class="dim-card-title">' + item.name + '</span>' +
+              '<span class="cat-pill ' + cat.key + '">' + cat.label + '</span></div>' +
+              '<span class="score-pill ' + cat.key + '">' + item.score + '</span>' +
+              '</div>' +
+              '<p class="dim-narrative">' + item.desc[cat.key] + '</p>' +
+              '</div>';
+          }).join('');
+        }
+
+        // Pemetaan 4 Jurusan
+        var ranking = res.jurusanRanking;
+        var top1 = ranking[0];
+        var top2 = ranking[1];
+        var chosenObj = ranking.find(function (r) { return r.code === st.jurusan; }) || top1;
+
+        var fitLabel = 'Sangat Sesuai';
+        var noteHtml = '';
+        if (chosenObj.code === top1.code) {
+          fitLabel = 'Sangat Sesuai (Peringkat #1)';
+          noteHtml = 'Hasil pemetaan menunjukkan kompetensi keahlian pilihan Anda, <strong>' + chosenObj.name + ' (' + chosenObj.code + ')</strong>, menempati <strong>peringkat #1 dengan indeks kecocokan ' + chosenObj.matchPct + '%</strong>. Profil 7 dimensi kemampuan BP3 dan minat kerja Anda selaras untuk menekuni bidang <em>' + chosenObj.tagline + '</em>. Peluang karier yang relevan meliputi: ' + chosenObj.careers + '.';
+        } else if (chosenObj.code === top2.code || (top1.matchPct - chosenObj.matchPct) <= 10) {
+          fitLabel = 'Sesuai dengan Penguatan Praktik';
+          noteHtml = 'Kompetensi keahlian pilihan Anda, <strong>' + chosenObj.name + ' (' + chosenObj.code + ')</strong>, memiliki tingkat kecocokan yang baik (<strong>' + chosenObj.matchPct + '%</strong>), berdampingan dengan potensi tertinggi pada <strong>' + top1.name + ' (' + top1.code + ' &mdash; ' + top1.matchPct + '%)</strong>. Terus latih dimensi kemampuan utama Anda melalui praktik bengkel/laboratorium di SMKS Wira Buana 2.';
+        } else {
+          fitLabel = 'Perlu Konsultasi & Penguatan';
+          noteHtml = 'Berdasarkan kombinasi skor bakat BP3 dan inventori minat, potensi Anda paling menonjol pada bidang <strong>' + top1.name + ' (' + top1.code + ' &mdash; ' + top1.matchPct + '%)</strong> dan alternatif <strong>' + top2.name + ' (' + top2.code + ' &mdash; ' + top2.matchPct + '%)</strong> dibanding jurusan pilihan saat ini <strong>' + chosenObj.code + ' (' + chosenObj.matchPct + '%)</strong>. Disarankan berdiskusi bersama Guru BK SMKS Wira Buana 2 untuk strategi pengembangan belajar yang tepat.';
+        }
+
+        var fitStatusEl = document.getElementById('rep-fit-status');
+        if (fitStatusEl) fitStatusEl.textContent = st.jurusan + ': ' + fitLabel;
+
+        var jurGridEl = document.getElementById('rep-jurusan-grid');
+        if (jurGridEl) {
+          jurGridEl.innerHTML = ranking.map(function (jItem, idx) {
+            var isChosen = jItem.code === st.jurusan;
+            var barClass = idx === 0 ? 'top1' : (idx === 1 ? 'top2' : '');
+            return '<div class="jur-item' + (isChosen ? ' chosen' : '') + '">' +
+              '<div class="jur-row">' +
+              '<span>#' + (idx + 1) + ' ' + jItem.code + ' &mdash; ' + jItem.name + (isChosen ? ' (Pilihan)' : '') + '</span>' +
+              '<span>' + jItem.matchPct + '%</span>' +
+              '</div>' +
+              '<div class="bar-bg"><div class="bar-fill ' + barClass + '" style="width:' + jItem.matchPct + '%"></div></div>' +
+              '<div class="jur-sub">' +
+              '<span>Bakat BP3: <strong>' + jItem.bakatPct + '%</strong></span>' +
+              '<span>Minat Kerja: <strong>' + jItem.minatPct + '%</strong></span>' +
+              '</div></div>';
+          }).join('');
+        }
+
+        var noteEl = document.getElementById('rep-recommendation-note');
+        if (noteEl) noteEl.innerHTML = noteHtml;
+      }
+
+      function triggerFileDownload(filename, content, mimeType) {
+        try {
+          var blob = new Blob([content], { type: mimeType });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+          showToast('Berkas ' + filename + ' berhasil diunduh.');
+        } catch (e) {
+          showToast('Peramban membatasi unduhan otomatis. Gunakan tombol Cetak / Simpan PDF.');
+        }
+      }
+
+      function downloadSummaryTxt() {
+        if (!state.result) return;
+        var st = state.student;
+        var res = state.result;
+        var rankedDims = DIMENSIONS.map(function (d) {
+          return { name: d.name, score: res.bakatScores[d.id] || 10 };
+        }).sort(function (a, b) { return b.score - a.score; });
+
+        var lines = [
+          '==============================================================',
+          'HASIL ASESMEN BAKAT & MINAT SISWA (ACUAN BP3 KEMENDIKDASMEN)',
+          'SMKS WIRA BUANA 2',
+          '==============================================================',
+          'Nama Lengkap   : ' + st.nama,
+          'NISN           : ' + st.nisn,
+          'Kelas          : ' + st.kelas,
+          'Jurusan Pilihan: ' + st.jurusan + ' - ' + (JURUSAN_INFO[st.jurusan] ? JURUSAN_INFO[st.jurusan].name : ''),
+          'Tanggal Tes    : ' + formatIndoDate(st.tanggal),
+          'Durasi Tes     : ' + res.durationFormatted,
+          '',
+          '--- 3 BAKAT TERBAIK ---',
+          '1. ' + rankedDims[0].name + ' : ' + rankedDims[0].score + ' (' + getCategory(rankedDims[0].score).label + ')',
+          '2. ' + rankedDims[1].name + ' : ' + rankedDims[1].score + ' (' + getCategory(rankedDims[1].score).label + ')',
+          '3. ' + rankedDims[2].name + ' : ' + rankedDims[2].score + ' (' + getCategory(rankedDims[2].score).label + ')',
+          '',
+          '--- RINCIAN 7 DIMENSI KEMAMPUAN BP3 ---'
+        ];
+
+        rankedDims.forEach(function (d) {
+          lines.push('- ' + d.name + ': ' + d.score + ' [' + getCategory(d.score).label + ']');
+        });
+
+        lines.push('');
+        lines.push('--- PEMETAAN KECOCOKAN 4 JURUSAN ---');
+        res.jurusanRanking.forEach(function (j, idx) {
+          lines.push('#' + (idx + 1) + ' ' + j.code + ' (' + j.name + '): ' + j.matchPct + '% (Bakat ' + j.bakatPct + '%, Minat ' + j.minatPct + '%)');
+        });
+
+        var safeName = st.nama.replace(/[^A-Z0-9]+/gi, '_');
+        triggerFileDownload('Hasil_ABM_' + safeName + '.txt', lines.join('\n'), 'text/plain;charset=utf-8');
+      }
+
+      function downloadSummaryJson() {
+        if (!state.result) return;
+        var payload = {
+          sekolah: 'SMKS WIRA BUANA 2',
+          acuan: 'BP3 Kemendikdasmen',
+          siswa: state.student,
+          mode: state.mode,
+          hasil: state.result
+        };
+        var safeName = state.student.nama.replace(/[^A-Z0-9]+/gi, '_');
+        triggerFileDownload('Hasil_ABM_' + safeName + '.json', JSON.stringify(payload, null, 2), 'application/json;charset=utf-8');
+      }
+
+      function resetAllSession() {
+        stopTimer();
+        safeRemove(STORAGE_KEY);
+        state.stage = 1;
+        state.locked = false;
+        state.items = [];
+        state.answers = [];
+        state.currentIdx = 0;
+        state.elapsedSeconds = 0;
+        state.result = null;
+
+        var form = document.getElementById('student-form');
+        if (form) form.reset();
+        selectMode('quick');
+        updateJurusanPreview();
+        setStage(1);
+        showToast('Sesi direset. Siap untuk peserta baru.');
+      }
+
+      /* =====================================================================
+         14. PENGIKATAN EVENT LISTENER DOM AMAN
+         ===================================================================== */
+      function bindEvents() {
+        var jurSel = document.getElementById('inp-jurusan');
+        if (jurSel) jurSel.addEventListener('change', updateJurusanPreview);
+
+        var nisnInp = document.getElementById('inp-nisn');
+        if (nisnInp) {
+          nisnInp.addEventListener('input', function () {
+            nisnInp.value = nisnInp.value.replace(/\D/g, '').slice(0, 10);
+          });
+        }
+
+        var btnQuick = document.getElementById('mode-quick');
+        var btnFull = document.getElementById('mode-full');
+        if (btnQuick) btnQuick.addEventListener('click', function () { selectMode('quick'); });
+        if (btnFull) btnFull.addEventListener('click', function () { selectMode('full'); });
+
+        var form = document.getElementById('student-form');
+        if (form) form.addEventListener('submit', handleStartForm);
+
+        var optionsEl = document.getElementById('q-options');
+        if (optionsEl) {
+          optionsEl.addEventListener('click', function (e) {
+            var btn = e.target.closest('.option-btn');
+            if (!btn) return;
+            var optIdx = parseInt(btn.getAttribute('data-opt-idx'), 10);
+            if (!isNaN(optIdx)) chooseOption(optIdx);
+          });
+        }
+
+        var btnPrev = document.getElementById('btn-prev-q');
+        var btnNext = document.getElementById('btn-next-q');
+        var btnFinish = document.getElementById('btn-finish-q');
+        if (btnPrev) {
+          btnPrev.addEventListener('click', function () {
+            if (state.currentIdx > 0) {
+              state.currentIdx -= 1;
+              saveSession();
+              renderCurrentQuestion();
+            }
+          });
+        }
+        if (btnNext) {
+          btnNext.addEventListener('click', function () {
+            if (state.currentIdx < state.items.length - 1) {
+              state.currentIdx += 1;
+              saveSession();
+              renderCurrentQuestion();
+            }
+          });
+        }
+        if (btnFinish) btnFinish.addEventListener('click', openConfirmFinish);
+
+        // Drawer Daftar Soal
+        var drawerModal = document.getElementById('drawer-modal');
+        var btnOpenDrawer = document.getElementById('btn-open-drawer');
+        var btnCloseDrawer = document.getElementById('btn-close-drawer');
+        var drawerGrid = document.getElementById('drawer-num-grid');
+
+        if (btnOpenDrawer && drawerModal) {
+          btnOpenDrawer.addEventListener('click', function () {
+            renderDrawerGrid();
+            drawerModal.classList.remove('hidden');
+          });
+        }
+        if (btnCloseDrawer && drawerModal) {
+          btnCloseDrawer.addEventListener('click', function () {
+            drawerModal.classList.add('hidden');
+          });
+        }
+        if (drawerGrid && drawerModal) {
+          drawerGrid.addEventListener('click', function (e) {
+            var btn = e.target.closest('.num-btn');
+            if (!btn) return;
+            var jIdx = parseInt(btn.getAttribute('data-jump-idx'), 10);
+            if (!isNaN(jIdx) && jIdx >= 0 && jIdx < state.items.length) {
+              state.currentIdx = jIdx;
+              saveSession();
+              renderCurrentQuestion();
+              drawerModal.classList.add('hidden');
+            }
+          });
+        }
+
+        // Modal Konfirmasi Kunci Jawaban
+        var confirmModal = document.getElementById('confirm-modal');
+        var btnCloseConfirm = document.getElementById('btn-close-confirm');
+        var btnCancelFinish = document.getElementById('btn-cancel-finish');
+        var btnConfirmFinish = document.getElementById('btn-confirm-finish');
+
+        if (btnCloseConfirm && confirmModal) {
+          btnCloseConfirm.addEventListener('click', function () { confirmModal.classList.add('hidden'); });
+        }
+        if (btnCancelFinish && confirmModal) {
+          btnCancelFinish.addEventListener('click', function () { confirmModal.classList.add('hidden'); });
+        }
+        if (btnConfirmFinish && confirmModal) {
+          btnConfirmFinish.addEventListener('click', function () {
+            confirmModal.classList.add('hidden');
+            lockAndCalculateResult();
+          });
+        }
+
+        // Aksi Tahap 3 (Hasil)
+        var btnPrint = document.getElementById('btn-print-pdf');
+        var btnTxt = document.getElementById('btn-download-txt');
+        var btnJson = document.getElementById('btn-download-json');
+        var btnReset = document.getElementById('btn-reset-exam');
+
+        if (btnPrint) btnPrint.addEventListener('click', function () { window.print(); });
+        if (btnTxt) btnTxt.addEventListener('click', downloadSummaryTxt);
+        if (btnJson) btnJson.addEventListener('click', downloadSummaryJson);
+
+        var resetModal = document.getElementById('reset-modal');
+        var btnCloseReset = document.getElementById('btn-close-reset');
+        var btnCancelReset = document.getElementById('btn-cancel-reset');
+        var btnConfirmReset = document.getElementById('btn-confirm-reset');
+
+        if (btnReset && resetModal) {
+          btnReset.addEventListener('click', function () { resetModal.classList.remove('hidden'); });
+        }
+        if (btnCloseReset && resetModal) {
+          btnCloseReset.addEventListener('click', function () { resetModal.classList.add('hidden'); });
+        }
+        if (btnCancelReset && resetModal) {
+          btnCancelReset.addEventListener('click', function () { resetModal.classList.add('hidden'); });
+        }
+        if (btnConfirmReset && resetModal) {
+          btnConfirmReset.addEventListener('click', function () {
+            resetModal.classList.add('hidden');
+            resetAllSession();
+          });
+        }
+
+        // Modal Panduan Pasang di HP
+        var installModal = document.getElementById('install-modal');
+        var btnOpenInstall = document.getElementById('btn-open-install');
+        var btnCloseInstall = document.getElementById('btn-close-install');
+        var btnOkInstall = document.getElementById('btn-ok-install');
+
+        if (btnOpenInstall && installModal) {
+          btnOpenInstall.addEventListener('click', function () { installModal.classList.remove('hidden'); });
+        }
+        if (btnCloseInstall && installModal) {
+          btnCloseInstall.addEventListener('click', function () { installModal.classList.add('hidden'); });
+        }
+        if (btnOkInstall && installModal) {
+          btnOkInstall.addEventListener('click', function () { installModal.classList.add('hidden'); });
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        initInlinePWA();
+        bindEvents();
+        updateJurusanPreview();
+        selectMode('quick');
+
+        if (restoreSession()) {
+          setStage(state.stage);
+        } else {
+          setStage(1);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
